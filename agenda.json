@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-11-30T07:50",
+  "atualizado": "2026-12-01T07:44",
   "eventos": [
     {
       "titulo": "Festa de fim de ano",
@@ -14,6 +14,11 @@
     {
       "titulo": "Passagem de Infraestrutura",
       "inicio": "2026-12-03T07:30",
+      "diaInteiro": false
+    },
+    {
+      "titulo": "Médico",
+      "inicio": "2026-12-15T10:00",
       "diaInteiro": false
     }
   ]
