@@ -1,6 +1,6 @@
 {
-  "data": "2026-12-03",
-  "frase": "Quintou, Lari! Infra às 7h30, depois colo pra Lilo e BTS em Bangkok no fone 💜",
+  "data": "2026-12-04",
+  "frase": "Sextou, Lari! Fim de semana com a Lilo e Stray Kids tocando na cozinha 💛",
   "noticias": [
     {
       "grupo": "ateez",
@@ -16,11 +16,5 @@
     }
   ],
   "noticiasData": "2026-11-30",
-  "eventos": [
-    {
-      "data": "2026-12-03",
-      "grupo": "bts",
-      "texto": "Show da turnê 'Arirang' em Bangkok"
-    }
-  ]
+  "eventos": []
 }
