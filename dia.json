@@ -1,20 +1,46 @@
 {
-  "data": "2026-12-06",
-  "frase": "Domingo manso, Lari! Último dia com a Lilo: almoço caprichado e BTS no fone 💜",
+  "data": "2026-12-07",
+  "frase": "Segundou, Lari! Semana começando com ATEEZ no topo e cheirinho de café na cozinha ☕",
   "noticias": [
     {
       "grupo": "ateez",
-      "texto": "Turnê mundial 'Zero to All' de 2027 começa em janeiro, em Incheon."
+      "texto": "'GOLDEN HOUR : Part.6' lidera o Hanteo de novembro e é #12 na Billboard 200."
     },
     {
       "grupo": "skz",
-      "texto": "Turnê 'RUN IT' 2027 já soma 46 shows, mas ainda sem data no Brasil."
+      "texto": "Seungmin lançou o single solo 'FOR.EVER'; Gocheok Dome em 1º e 2/1."
     },
     {
       "grupo": "bts",
-      "texto": "Turnê 'Arirang' chega a Singapura em dezembro com 4 noites de show."
+      "texto": "Turnê 'Arirang' fez 3 noites em Bangkok; agora segue para Kuala Lumpur."
     }
   ],
-  "noticiasData": "2026-11-30",
-  "eventos": []
+  "noticiasData": "2026-12-07",
+  "eventos": [
+    {
+      "data": "2026-12-12",
+      "grupo": "bts",
+      "texto": "Turnê 'Arirang' em Kuala Lumpur (12 e 13/12)"
+    },
+    {
+      "data": "2026-12-17",
+      "grupo": "bts",
+      "texto": "Turnê 'Arirang' em Singapura: 4 noites"
+    },
+    {
+      "data": "2026-12-26",
+      "grupo": "bts",
+      "texto": "Turnê 'Arirang' em Jakarta (26, 27 e 29/12)"
+    },
+    {
+      "data": "2027-01-01",
+      "grupo": "skz",
+      "texto": "Shows especiais no Gocheok Sky Dome, Seul"
+    },
+    {
+      "data": "2027-01-22",
+      "grupo": "ateez",
+      "texto": "Turnê mundial 2027 começa em Incheon"
+    }
+  ]
 }
