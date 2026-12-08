@@ -1,15 +1,35 @@
 {
-  "atualizado": "2026-12-07T07:45",
+  "atualizado": "2026-12-08T07:43",
   "eventos": [
     {
-      "titulo": "Pai em São Paulo",
-      "inicio": "2026-12-08",
+      "titulo": "Presencial no escritório (P5)",
+      "inicio": "2026-12-09",
+      "diaInteiro": true
+    },
+    {
+      "titulo": "Presencial no escritório (P6)",
+      "inicio": "2026-12-14",
+      "diaInteiro": true
+    },
+    {
+      "titulo": "Presencial no escritório (P7)",
+      "inicio": "2026-12-15",
       "diaInteiro": true
     },
     {
       "titulo": "Médico",
       "inicio": "2026-12-15T10:00",
       "diaInteiro": false
+    },
+    {
+      "titulo": "Presencial no escritório (P8)",
+      "inicio": "2026-12-18",
+      "diaInteiro": true
+    },
+    {
+      "titulo": "Viagem SP → BH (ônibus)",
+      "inicio": "2026-12-22",
+      "diaInteiro": true
     }
   ]
 }
