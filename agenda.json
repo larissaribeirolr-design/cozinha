@@ -1,9 +1,9 @@
 {
-  "atualizado": "2026-12-08T07:43",
+  "atualizado": "2026-12-09T07:45",
   "eventos": [
     {
       "titulo": "Presencial no escritório (P5)",
-      "inicio": "2026-12-09",
+      "inicio": "2026-12-11",
       "diaInteiro": true
     },
     {
@@ -29,6 +29,11 @@
     {
       "titulo": "Viagem SP → BH (ônibus)",
       "inicio": "2026-12-22",
+      "diaInteiro": true
+    },
+    {
+      "titulo": "Em Belo Horizonte",
+      "inicio": "2026-12-23",
       "diaInteiro": true
     }
   ]
