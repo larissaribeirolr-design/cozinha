@@ -41,7 +41,7 @@
   .aviao:not(.cgh) .rot { opacity: .55; }
   .aviao:not(.cgh) .r1 { font-size: 9.5px; }
   .noite .r2 { color: #9aa0b4; }
-  .aviso { position: fixed; left: 22px; right: 22px; top: calc(26px + env(safe-area-inset-top)); z-index: 2000; pointer-events: none;
+  .aviso { position: fixed; left: 22px; right: 22px; top: calc(26px + env(safe-area-inset-top)); z-index: 2600; pointer-events: none;
            opacity: 0; -webkit-transition: opacity 1.5s ease; transition: opacity 1.5s ease; }
   .aviso.vis { opacity: 1; }
   .a1 { font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #2a2d36; }
@@ -54,7 +54,33 @@
   .noite .tempo { color: #f3f4f7; }
   .noite .a1 { color: #f3f4f7; }
   .noite .a2 { color: #9aa0b4; }
-  .status { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); text-align: center;
+  .abas { position: fixed; left: 0; right: 0; bottom: calc(40px + env(safe-area-inset-bottom)); text-align: center; z-index: 3000;
+          font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #b3b7c1; }
+  .abas a { color: #b3b7c1; text-decoration: none; padding: 10px 8px; display: inline-block; }
+  .abas a.on { color: #2a2d36; }
+  .noite .abas a.on { color: #f3f4f7; }
+  .abas span { color: #c9ccd3; }
+  .quadro { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2500; overflow-y: auto; -webkit-overflow-scrolling: touch;
+            padding: calc(195px + env(safe-area-inset-top)) 22px 120px; background: #eceef1; display: none; }
+  .noite .quadro { background: #1d2232; }
+  .modo-quadro .quadro { display: block; }
+  .modo-quadro .aviao, .modo-quadro .horiz, .modo-quadro .cgh-mark { visibility: hidden; }
+  .q-sec { max-width: 560px; margin: 0 auto 30px; }
+  .q-tit { font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #2a2d36; padding-bottom: 10px;
+           border-bottom: 1px solid rgba(18,21,32,.12); }
+  .noite .q-tit { color: #f3f4f7; border-color: rgba(255,255,255,.12); }
+  .q-row { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; padding: 11px 0;
+           border-bottom: 1px solid rgba(18,21,32,.06); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #2a2d36; }
+  .noite .q-row { color: #f3f4f7; border-color: rgba(255,255,255,.06); }
+  .q-row.feito { color: #9a9ea8; }
+  .q-h { width: 52px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .q-v { width: 74px; color: #9a9ea8; }
+  .q-c { -webkit-flex: 1; flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; }
+  .q-s { font-size: 9.5px; color: #9a9ea8; white-space: nowrap; }
+  .q-row.agora .q-s { color: #2fb36b; font-weight: 600; }
+  .q-vazio { padding: 14px 0; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: #9a9ea8; }
+  .q-nota { max-width: 560px; margin: 0 auto; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: #b3b7c1; line-height: 1.6; }
+  .status { z-index: 3000; position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); text-align: center;
             font-size: 11px; letter-spacing: .6px; color: #8a8e99; }
   .ponto { display: inline-block; width: 6px; height: 6px; border-radius: 3px; background: #2fb36b; margin-right: 6px; vertical-align: 1px;
            -webkit-animation: pisca 2s ease-in-out infinite; animation: pisca 2s ease-in-out infinite; }
@@ -66,6 +92,12 @@
 <body>
 <div id="ceu"><div class="horiz" id="horiz"></div><div class="cgh-mark" id="marca">CONGONHAS</div></div>
 <div class="aviso" id="aviso"><div class="tempo" id="tempo"><div class="ic" id="tIc"></div><div class="tg" id="tGraus"></div></div><div class="a1" id="a1"></div><div class="a2" id="a2"></div><div class="a2 a3" id="a3"></div></div>
+<div class="quadro" id="quadro">
+  <div class="q-sec"><div class="q-tit">Chegadas</div><div id="qCheg"></div></div>
+  <div class="q-sec"><div class="q-tit">Partidas</div><div id="qPart"></div></div>
+  <div class="q-nota">montado com o radar ao vivo: horários estimados pela posição dos aviões</div>
+</div>
+<div class="abas"><a href="#janela" id="abaJanela">janela</a><span>·</span><a href="#quadro" id="abaQuadro">quadro de voos</a></div>
 <div class="status off" id="vVivo"><span class="ponto"></span><span id="vVivoTxt">procurando aviões…</span></div>
 <script>
 function $(id) { return document.getElementById(id); }
@@ -179,7 +211,7 @@ function vReceber(lst) {
     p.vr = a.baro_rate != null ? a.baro_rate : (a.geom_rate || 0);
     p.chao = chao || (km < 3 && p.agl < 120 && p.gs < 90);
     p.km = km;
-    if (eraChao === false && p.chao && km < 4) p.pousou = true;
+    if (eraChao === false && p.chao && km < 4 && !p.pousou) { p.pousou = true; vRegistrar("logPousos", p, agora); }
     if (eraChao === true && !p.chao && km < 8) vDecolou(p, agora);
     else if (!p.chao && p.vr > 400 && p.agl < 3500 && km < 12) vDecolou(p, agora - p.agl / Math.max(p.vr, 1500) * 60000);
     p.visto = agora;
@@ -191,8 +223,17 @@ function vReceber(lst) {
       delete VOO.avioes[h];
     }
   }
+  guardar("rotasVoo", VOO.rotas); guardar("cidadesVoo", VOO.cidades);
   vPedirRotas();
   vDesenhar(); vMover();
+}
+var LOGS = { logPousos: ler("logPousos", []), logDecol: ler("logDecol", []) };
+function vRegistrar(qual, p, quando) {
+  var l = LOGS[qual], agora = Date.now(), i;
+  for (i = l.length - 1; i >= 0; i--) if (l[i].hex === p.hex && Math.abs(l[i].quando - quando) < 30 * 60000) return;
+  l.push({ hex: p.hex, cs: p.cs, quando: quando, o: vCidadeDe(p.cs, "o"), d: vCidadeDe(p.cs, "d") });
+  LOGS[qual] = l = l.filter(function (x) { return agora - x.quando < 3 * 3600000; });
+  guardar(qual, l);
 }
 function vDecolou(p, quando) {
   if (p.decolou || p.pousou) return;
@@ -200,6 +241,7 @@ function vDecolou(p, quando) {
   if (r && r.c.length && r.c.indexOf("CGH") < 0) return;   // rota conhecida que não é de Congonhas
   if (r && r.c.length && r.c.indexOf("CGH") === r.c.length - 1) return;  // estava chegando
   p.decolou = true;
+  vRegistrar("logDecol", p, quando);
   if (!VOO.decolagem || quando > VOO.decolagem.quando) {
     VOO.decolagem = { hex: p.hex, cs: p.cs, quando: quando };
     guardar("ultimaDecolagem", VOO.decolagem);
@@ -453,11 +495,51 @@ function vAviso() {
   $("tIc").innerHTML = tp.ic; $("tGraus").innerHTML = TEMPO ? TEMPO.graus + "°" : "";
   $("aviso").className = "aviso" + (t1 || tp.t ? " vis" : "");
 }
+
+/* ===== quadro de voos (montado com o radar) ===== */
+function vHora(ms) { var d = new Date(ms); return dois(d.getHours()) + ":" + dois(d.getMinutes()); }
+function dois(n) { return n < 10 ? "0" + n : "" + n; }
+function vCidadeDe(cs, lado) {
+  var r = VOO.rotas[cs], c = r ? r.c : [], i = c.indexOf("CGH");
+  if (i < 0) return "";
+  return lado === "o" ? (i > 0 ? vCidade(c[i - 1]) : "") : (i < c.length - 1 ? vCidade(c[i + 1]) : "");
+}
+function vLinhaQ(hora, cs, cidade, status, cls) {
+  return '<div class="q-row ' + (cls || "") + '"><div class="q-h">' + hora + '</div><div class="q-v">' + esc(vVoo(cs)) + '</div><div class="q-c">' +
+    esc(cidade || "—") + '</div><div class="q-s">' + esc(status) + "</div></div>";
+}
+function vQuadro() {
+  if (location.hash !== "#quadro") return;
+  var agora = Date.now(), h, p, cheg = [], part = [], i, x, html;
+  for (h in VOO.avioes) {
+    if (!VOO.avioes.hasOwnProperty(h)) continue;
+    p = VOO.avioes[h];
+    if (!p.cl) continue;
+    if (p.cl.tipo === "chega") { var eta = p.km / Math.max(p.gs * 1.852, 150) * 60; cheg.push({ t: agora + eta * 60000, html: vLinhaQ(vHora(agora + eta * 60000), p.cs, vCidadeDe(p.cs, "o"), eta < 1.5 ? "pousando" : "em " + Math.round(eta) + " min", "agora") }); }
+    if (p.cl.tipo === "taxi") part.push({ t: agora + 6e5, html: vLinhaQ("—", p.cs, vCidadeDe(p.cs, "d"), p.gs >= 40 ? "decolando" : "taxiando", "agora") });
+  }
+  cheg.sort(function (a, b) { return a.t - b.t; });
+  var feitosC = LOGS.logPousos.slice().sort(function (a, b) { return b.quando - a.quando; }).slice(0, 8);
+  for (i = 0; i < feitosC.length; i++) { x = feitosC[i]; cheg.push({ html: vLinhaQ(vHora(x.quando), x.cs, x.o || vCidadeDe(x.cs, "o"), "pousou", "feito") }); }
+  var feitosP = LOGS.logDecol.slice().sort(function (a, b) { return b.quando - a.quando; }).slice(0, 8);
+  for (i = 0; i < feitosP.length; i++) { x = feitosP[i]; part.push({ html: vLinhaQ(vHora(x.quando), x.cs, x.d || vCidadeDe(x.cs, "d"), agora - x.quando < 3 * 60000 ? "decolou agora" : "decolou", agora - x.quando < 3 * 60000 ? "agora" : "feito") }); }
+  function junta(l, vazio) { if (!l.length) return '<div class="q-vazio">' + vazio + "</div>"; var o = ""; for (var k = 0; k < l.length; k++) o += l[k].html; return o; }
+  var fechado = vHoraFechado() ? "congonhas fecha das 23h às 6h" : "nenhum voo agora";
+  $("qCheg").innerHTML = junta(cheg, fechado);
+  $("qPart").innerHTML = junta(part, fechado);
+}
+function vAba() {
+  var q = location.hash === "#quadro";
+  document.documentElement.className = q ? "modo-quadro" : "";
+  $("abaQuadro").className = q ? "on" : ""; $("abaJanela").className = q ? "" : "on";
+  vQuadro();
+}
 function vCiclo() { vBuscar(); }
 
 vCiclo(); setInterval(vCiclo, 12000);
 vVento(); setInterval(vVento, 10 * 60000); setInterval(vAviso, 15000); setTimeout(vAviso, 4000); setInterval(vMover, 1000); setInterval(vDesenhar, 20000);
 window.addEventListener("resize", vMover, false);
+window.addEventListener("hashchange", vAba, false); vAba(); setInterval(vQuadro, 5000);
 </script>
 </body>
 </html>
