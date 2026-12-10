@@ -38,6 +38,8 @@
   .r1 { font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
   .r2 { font-size: 9.5px; letter-spacing: .4px; color: #8a8e99; margin-top: 2px; }
   .noite .r1 { color: #f3f4f7; }
+  .aviao:not(.cgh) .rot { opacity: .55; }
+  .aviao:not(.cgh) .r1 { font-size: 9.5px; }
   .noite .r2 { color: #9aa0b4; }
   .status { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); text-align: center;
             font-size: 11px; letter-spacing: .6px; color: #8a8e99; }
@@ -85,6 +87,9 @@ var CIDADES = {
   GVR: "Gov. Valadares", IPN: "Ipatinga", IZA: "Juiz de Fora", VDC: "Vit. da Conquista", JDO: "Juazeiro do Norte",
   PNZ: "Petrolina", STM: "Santarém", MAB: "Marabá", AQA: "Araraquara", JJD: "Jericoacoara", BYO: "Bonito", OPS: "Sinop",
   ROO: "Rondonópolis", CFB: "Cabo Frio", MEA: "Macaé", CPV: "Campina Grande", SOD: "Sorocaba", JDF: "Juiz de Fora",
+  LIS: "Lisboa", MAD: "Madri", CDG: "Paris", LHR: "Londres", FRA: "Frankfurt", AMS: "Amsterdã", FCO: "Roma",
+  MIA: "Miami", JFK: "Nova York", MCO: "Orlando", ATL: "Atlanta", IAH: "Houston", DFW: "Dallas", LAX: "Los Angeles",
+  BOG: "Bogotá", LIM: "Lima", PTY: "Panamá", MEX: "Cidade do México", DXB: "Dubai", DOH: "Doha", ADD: "Adis Abeba", JNB: "Joanesburgo",
   EZE: "Buenos Aires", AEP: "Buenos Aires", MVD: "Montevidéu", ASU: "Assunção", SCL: "Santiago"
 };
 var CIAS = { TAM: "LA", GLO: "G3", AZU: "AD", PTB: "2Z", TTL: "TTL", SID: "Sideral" };
@@ -146,6 +151,13 @@ function vReceber(lst) {
     p = VOO.avioes[a.hex] || { hex: a.hex, rot: null };
     var eraChao = p.chao, km = vKm(a.lat, a.lon);
     p.cs = (a.flight || "").replace(/\s+/g, "");
+    if (p.cs && typeof a.rota === "string") {
+      var cc = a.rota === "unknown" ? [] : a.rota.split("-"), cods = [], q;
+      for (q = 0; q < cc.length; q++) if (/^[A-Z0-9]{3}$/.test(cc[q])) cods.push(cc[q]);
+      VOO.rotas[p.cs] = { c: cods, t: agora };
+      var aps = a.aeroportos || [];
+      for (q = 0; q < aps.length; q++) if (aps[q] && aps[q].iata && aps[q].location) VOO.cidades[aps[q].iata] = aps[q].location;
+    }
     p.lat = a.lat; p.lon = a.lon; p.t0 = agora - (a.seen_pos || 0) * 1000;
     p.gs = a.gs || 0;
     p.trk = a.track != null ? a.track : (a.true_heading != null ? a.true_heading : (p.trk || 0));
@@ -263,6 +275,12 @@ function vRotulo(p) {
   else if (VOO.decolagem && VOO.decolagem.hex === p.hex) sub += " · decolou " + vMin(agora - VOO.decolagem.quando);
   return '<div class="r1">' + esc(vRota(cl)) + '</div><div class="r2">' + sub + "</div>";
 }
+function vRotuloOutro(p) {
+  var r = VOO.rotas[p.cs], c = r ? r.c : [], rota = "";
+  if (c.length >= 2) rota = vCidade(c[0]) + " → " + vCidade(c[c.length - 1]);
+  if (!rota && !p.cs) return "";
+  return '<div class="r1">' + esc(rota || vVoo(p.cs)) + '</div><div class="r2">' + (rota ? esc(vVoo(p.cs)) + " · " : "") + "passando</div>";
+}
 function vMover() {
   var ceu = $("ceu"), W = ceu.offsetWidth, H = ceu.offsetHeight, agora = Date.now(), h, p;
   var kmPx = W / 56, chao = H - 70, topo = 90;
@@ -290,7 +308,7 @@ function vMover() {
     p.el.style.webkitTransform = p.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
     var sil = p.el.lastChild, inc = p.chao ? 0 : Math.max(-14, Math.min(14, -(p.vr || 0) / 140));
     sil.style.webkitTransform = sil.style.transform = "scale(" + (de ? -esc_ : esc_) + "," + esc_ + ") rotate(" + (de ? -inc : inc) + "deg)";
-    p.el.firstChild.innerHTML = p.cl ? vRotulo(p) : "";
+    p.el.firstChild.innerHTML = p.cl ? vRotulo(p) : vRotuloOutro(p);
   }
 }
 function vCiclo() { vBuscar(); }
