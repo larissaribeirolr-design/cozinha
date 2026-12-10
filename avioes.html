@@ -71,10 +71,14 @@ var VOO = {
   fontes: [
     function () { return "https://api.adsb.lol/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio; },
     function () { return "https://api.airplanes.live/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio; },
-    function () { return "https://opendata.adsb.fi/api/v2/lat/" + VOO.lat + "/lon/" + VOO.lon + "/dist/" + VOO.raio; }
+    function () { return "https://opendata.adsb.fi/api/v2/lat/" + VOO.lat + "/lon/" + VOO.lon + "/dist/" + VOO.raio; },
+    function () { return "https://api.cors.lol/?url=" + encodeURIComponent(VOO.fontes[0]()); },
+    function () { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(VOO.fontes[0]()); },
+    function () { return "https://api.cors.lol/?url=" + encodeURIComponent(VOO.fontes[1]()); },
+    function () { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(VOO.fontes[1]()); }
   ],
   urlRotas: "https://api.adsb.lol/api/0/routeset",
-  fonte: 0, falhas: 0, ok: false, jaRecebeu: false, avioes: {}, ultimaRota: 0, linhasAntes: "",
+  fonte: ler("fonteVoo", 0), falhas: 0, ok: false, jaRecebeu: false, avioes: {}, ultimaRota: 0, linhasAntes: "",
   rotas: ler("rotasVoo", {}), cidades: ler("cidadesVoo", {}), decolagem: ler("ultimaDecolagem", null)
 };
 var CIDADES = {
@@ -128,13 +132,13 @@ function vBuscar(tentativa) {
   vXHR("GET", VOO.fontes[VOO.fonte](), null, function (j) {
     var lst = j.ac || j.aircraft;
     if (!lst) { vFalhou(tentativa); return; }
-    VOO.ok = true; VOO.jaRecebeu = true; VOO.falhou = false;
+    VOO.ok = true; VOO.jaRecebeu = true; VOO.falhou = false; guardar("fonteVoo", VOO.fonte);
     vReceber(lst);
   }, function () { vFalhou(tentativa); });
 }
 function vFalhou(tentativa) {
   VOO.fonte = (VOO.fonte + 1) % VOO.fontes.length;
-  if (tentativa + 1 < VOO.fontes.length) { setTimeout(function () { vBuscar(tentativa + 1); }, 1500); return; }
+  if (tentativa + 1 < VOO.fontes.length) { setTimeout(function () { vBuscar(tentativa + 1); }, 400); return; }
   VOO.ok = false; VOO.falhou = true; vDesenhar();
 }
 
@@ -197,7 +201,7 @@ function vPedirRotas() {
   }
   if (!pedir.length) return;
   VOO.ultimaRota = agora;
-  vXHR("POST", VOO.urlRotas, { planes: pedir }, function (j) {
+  function receberRotas(j) {
     var i, k, it, codes, nomes = {}, achou = {};
     if (!(j instanceof Array)) return;
     for (i = 0; i < j.length; i++) {
@@ -215,7 +219,10 @@ function vPedirRotas() {
     for (k in VOO.rotas) if (VOO.rotas.hasOwnProperty(k) && agora - VOO.rotas[k].t > 12 * 3600000) delete VOO.rotas[k];
     guardar("rotasVoo", VOO.rotas); guardar("cidadesVoo", VOO.cidades);
     vDesenhar();
-  }, function () {});
+  }
+  vXHR("POST", VOO.urlRotas, { planes: pedir }, receberRotas, function () {
+    vXHR("POST", "https://api.cors.lol/?url=" + encodeURIComponent(VOO.urlRotas), { planes: pedir }, receberRotas, function () {});
+  });
 }
 
 /* tipo: "sai" (no ar, saindo), "chega" (no ar, chegando), "taxi" (no chão indo decolar), null (não é de Congonhas) */
