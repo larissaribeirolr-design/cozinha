@@ -55,7 +55,7 @@ function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 function ler(k, padrao) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; } catch (e) { return padrao; } }
 var VOO = {
   lat: -23.6261, lon: -46.6564, elev: 2631, raio: 25,  // raio em milhas náuticas
-  worker: "",   // endereço do Cloudflare Worker (ex.: https://radar-congonhas.xxx.workers.dev)
+  worker: "https://ostremquevoa.larissaribeiro-lr.workers.dev",   // endereço do Cloudflare Worker (ex.: https://radar-congonhas.xxx.workers.dev)
   fontes: [
     function () { return VOO.worker ? VOO.worker + "/" : "https://api.airplanes.live/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio; },
     function () { return "https://api.adsb.lol/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio; },
