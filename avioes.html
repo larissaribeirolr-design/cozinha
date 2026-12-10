@@ -19,7 +19,7 @@
   #ceu { position: fixed; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden;
          background: -webkit-linear-gradient(top, #eef0f3, #dfe1e6); background: linear-gradient(#eef0f3, #dfe1e6); }
   .noite #ceu { background: -webkit-linear-gradient(top, #1b2030, #2a3042); background: linear-gradient(#1b2030, #2a3042); }
-  .horiz { position: absolute; left: 0; right: 0; top: 64%; height: 1px; background: rgba(18,21,32,.10); }
+  .horiz { position: absolute; left: 0; right: 0; top: 74%; height: 1px; background: rgba(18,21,32,.10); }
   .noite .horiz { background: rgba(255,255,255,.12); }
   .cgh-mark { position: absolute; left: 50%; top: 66%; -webkit-transform: translateX(-50%); transform: translateX(-50%);
               font-size: 9px; font-weight: 700; letter-spacing: 1.6px; color: rgba(18,21,32,.35); }
@@ -287,7 +287,7 @@ var JANELA = {
   altFt: (823 + 25) * 3.281,       // elevação do chão + altura aproximada do andar
   rumo: 235,                       // centro da vista (calibrado pela foto: aproximação/decolagem da pista 17/35 cruzando a janela)
   campo: 120,                      // abertura da vista, em graus (esquerda = sul, direita = Congonhas)
-  horizonte: 0.62                  // altura do horizonte na tela (0 = topo, 1 = base)
+  horizonte: 0.74                  // altura do horizonte na tela (0 = topo, 1 = base)
 };
 function vVista(lat, lon, altFt) {
   var dn = (lat - JANELA.lat) * 111.32, de = (lon - JANELA.lon) * 101.9, km = Math.sqrt(dn * dn + de * de);
