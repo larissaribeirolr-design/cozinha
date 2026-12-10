@@ -304,6 +304,11 @@ function vMover() {
   var mk = $("marca");
   mk.style.left = tx(cg.dif).toFixed(0) + "px"; mk.style.top = (hy + 22).toFixed(0) + "px";
   $("horiz").style.top = hy.toFixed(0) + "px";
+  var chaoTop = null, rotulos = [];
+  for (h in VOO.avioes) if (VOO.avioes.hasOwnProperty(h)) {
+    p = VOO.avioes[h];
+    if (p.chao && p.cl && p.gs >= 3 && (!chaoTop || p.gs > chaoTop.gs)) chaoTop = p;
+  }
   for (h in VOO.avioes) {
     if (!VOO.avioes.hasOwnProperty(h)) continue;
     p = VOO.avioes[h];
@@ -313,7 +318,7 @@ function vMover() {
     var v = vVista(lat, lon, altFt);
     var x = tx(v.dif), y = p.chao ? hy - 7 : Math.min(ty(v.elev), hy - 7);
     var naVista = x > 6 && x < W - 6 && y > 20 && y < H - 40;
-    var dentro = naVista && !(p.chao && p.gs < 3) && (p.cl || (!p.chao && p.agl < 16000));
+    var dentro = naVista && (p.chao ? p === chaoTop : (p.cl || p.agl < 16000));
     // direção na tela: compara com onde ele estará daqui a 20 s
     var adiante = vVista(lat + p.gs * 1.852 * (20 / 3600) * Math.cos(rad) / 111.32,
                          lon + p.gs * 1.852 * (20 / 3600) * Math.sin(rad) / 101.9, altFt);
@@ -334,9 +339,26 @@ function vMover() {
     var sil = p.el.lastChild;
     sil.style.webkitTransform = sil.style.transform = "scale(" + (praDireita ? -esc_ : esc_) + "," + esc_ + ")";
     p.el.firstChild.innerHTML = dentro ? (p.cl ? vRotulo(p) : vRotuloOutro(p)) : "";
-    var rot = p.el.firstChild;
-    if (x > W - 170) { rot.style.left = "auto"; rot.style.right = (-Math.min(23, W - 10 - x)) + "px"; }
-    else { rot.style.right = "auto"; rot.style.left = (-Math.min(23, x - 10)) + "px"; }
+    var rot = p.el.firstChild, wr = rot.offsetWidth || 160, esq;
+    if (x > W - 170) { var dr = Math.min(23, W - 10 - x); rot.style.left = "auto"; rot.style.right = (-dr) + "px"; esq = x + dr - wr; }
+    else { var dl = Math.min(23, x - 10); rot.style.right = "auto"; rot.style.left = (-dl) + "px"; esq = x - dl; }
+    if (dentro && rot.innerHTML) rotulos.push({ rot: rot, x1: esq, x2: esq + wr, y: y, h: (rot.offsetHeight || 30), cgh: !!p.cl });
+  }
+  // rótulos que encavalam: o de baixo fica no lugar, o outro sobe
+  rotulos.sort(function (a, b) { return b.y - a.y; });
+  var postos = [];
+  for (var i = 0; i < rotulos.length; i++) {
+    var r = rotulos[i], sobe = 0, mexeu = true;
+    while (mexeu && sobe < 200) {
+      mexeu = false;
+      var base = r.y - 20 - sobe, topo = base - r.h;
+      for (var k = 0; k < postos.length; k++) {
+        var q = postos[k];
+        if (r.x1 < q.x2 + 6 && r.x2 > q.x1 - 6 && topo < q.base + 4 && base > q.topo - 4) { sobe = r.y - 20 - (q.topo - 6); mexeu = true; break; }
+      }
+    }
+    r.rot.style.bottom = (20 + sobe) + "px";
+    postos.push({ x1: r.x1, x2: r.x2, base: r.y - 20 - sobe, topo: r.y - 20 - sobe - r.h });
   }
 }
 function vCiclo() { vBuscar(); }
