@@ -19,15 +19,15 @@
   #ceu { position: fixed; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden;
          background: -webkit-linear-gradient(top, #eef0f3, #dfe1e6); background: linear-gradient(#eef0f3, #dfe1e6); }
   .noite #ceu { background: -webkit-linear-gradient(top, #1b2030, #2a3042); background: linear-gradient(#1b2030, #2a3042); }
-  .horiz { position: absolute; left: 0; right: 0; bottom: 64px; height: 1px; background: rgba(18,21,32,.12); }
+  .horiz { position: absolute; left: 0; right: 0; top: 64%; height: 1px; background: rgba(18,21,32,.10); }
   .noite .horiz { background: rgba(255,255,255,.12); }
-  .cgh-mark { position: absolute; left: 50%; bottom: 46px; -webkit-transform: translateX(-50%); transform: translateX(-50%);
+  .cgh-mark { position: absolute; left: 50%; top: 66%; -webkit-transform: translateX(-50%); transform: translateX(-50%);
               font-size: 9px; font-weight: 700; letter-spacing: 1.6px; color: rgba(18,21,32,.35); }
   .noite .cgh-mark { color: rgba(255,255,255,.35); }
-  .aviao { position: absolute; left: 0; top: 0; opacity: 0;
+  .aviao { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0;
            -webkit-transition: -webkit-transform 1s linear, opacity 1.2s ease; transition: transform 1s linear, opacity 1.2s ease; }
   .aviao.vis { opacity: 1; }
-  .sil { width: 46px; height: 20px; margin: -10px 0 0 -23px; -webkit-transition: -webkit-transform 1.5s ease; transition: transform 1.5s ease; }
+  .sil { width: 46px; height: 20px; margin: -10px 0 0 -23px; }
   .sil svg { display: block; }
   .sil path { fill: #b9bcc5; }
   .cgh .sil path { fill: #121520; }
@@ -35,8 +35,8 @@
   .noite .cgh .sil path { fill: #f3f4f7; }
   .rot { position: absolute; left: -23px; bottom: 20px; white-space: nowrap; }
   .direita .rot { left: auto; right: -23px; text-align: right; }
-  .r1 { font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
-  .r2 { font-size: 9.5px; letter-spacing: .4px; color: #8a8e99; margin-top: 2px; }
+  .r1 { font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #2a2d36; }
+  .r2 { font-size: 8.5px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: #9a9ea8; margin-top: 3px; }
   .noite .r1 { color: #f3f4f7; }
   .aviao:not(.cgh) .rot { opacity: .55; }
   .aviao:not(.cgh) .r1 { font-size: 9.5px; }
@@ -51,7 +51,7 @@
 </style>
 </head>
 <body>
-<div id="ceu"><div class="horiz"></div><div class="cgh-mark">CONGONHAS</div></div>
+<div id="ceu"><div class="horiz" id="horiz"></div><div class="cgh-mark" id="marca">CONGONHAS</div></div>
 <div class="status off" id="vVivo"><span class="ponto"></span><span id="vVivoTxt">procurando aviões…</span></div>
 <script>
 function $(id) { return document.getElementById(id); }
@@ -281,19 +281,44 @@ function vRotuloOutro(p) {
   if (!rota && !p.cs) return "";
   return '<div class="r1">' + esc(rota || vVoo(p.cs)) + '</div><div class="r2">' + (rota ? esc(vVoo(p.cs)) + " · " : "") + "passando</div>";
 }
+/* ===== janela da Lari: perspectiva real a partir do apartamento ===== */
+var JANELA = {
+  lat: -23.62806, lon: -46.63833,   // de onde ela olha (bússola do iPhone)
+  altFt: (823 + 25) * 3.281,       // elevação do chão + altura aproximada do andar
+  rumo: 235,                       // centro da vista (calibrado pela foto: aproximação/decolagem da pista 17/35 cruzando a janela)
+  campo: 120,                      // abertura da vista, em graus (esquerda = sul, direita = Congonhas)
+  horizonte: 0.62                  // altura do horizonte na tela (0 = topo, 1 = base)
+};
+function vVista(lat, lon, altFt) {
+  var dn = (lat - JANELA.lat) * 111.32, de = (lon - JANELA.lon) * 101.9, km = Math.sqrt(dn * dn + de * de);
+  var rumo = Math.atan2(de, dn) * 180 / Math.PI, dif = ((rumo - JANELA.rumo) % 360 + 540) % 360 - 180;
+  var elev = Math.atan2((altFt - JANELA.altFt) * 0.0003048, Math.max(km, 0.05));
+  return { dif: dif, elev: elev, km: km };
+}
 function vMover() {
   var ceu = $("ceu"), W = ceu.offsetWidth, H = ceu.offsetHeight, agora = Date.now(), h, p;
-  var kmPx = W / 56, chao = H - 70, topo = 90;
+  var hy = H * JANELA.horizonte;
+  function tx(dif) { return W * (0.5 + dif / JANELA.campo); }
+  function ty(elev) { var g = elev * 180 / Math.PI; return g >= 0 ? hy - H * 0.52 * (1 - Math.exp(-g / 6)) : hy - g * H * 0.03; }
+  var cg = vVista(VOO.lat, VOO.lon, VOO.elev);
+  var mk = $("marca");
+  mk.style.left = tx(cg.dif).toFixed(0) + "px"; mk.style.top = (hy + 22).toFixed(0) + "px";
+  $("horiz").style.top = hy.toFixed(0) + "px";
   for (h in VOO.avioes) {
     if (!VOO.avioes.hasOwnProperty(h)) continue;
     p = VOO.avioes[h];
     var dt = Math.min((agora - p.t0) / 3600000, 90 / 3600), km = p.chao ? 0 : p.gs * 1.852 * dt, rad = p.trk * Math.PI / 180;
     var lon = p.lon + km * Math.sin(rad) / 101.9, lat = p.lat + km * Math.cos(rad) / 111.32;
-    var x = W / 2 + (lon - VOO.lon) * 101.9 * kmPx;
-    var agl = p.chao ? 0 : Math.max(0, p.agl + (p.vr || 0) * dt * 60);
-    var y = chao - Math.sqrt(Math.min(agl, 14000) / 14000) * (chao - topo);
-    var de = Math.sin(rad) > 0.05;                       // indo pro leste: vira o bico pra direita
-    var dentro = x > -60 && x < W + 60 && (p.cl || (!p.chao && agl < 14000 && p.km < 30)) && !(p.chao && p.gs < 3);
+    var altFt = p.chao ? VOO.elev : VOO.elev + p.agl + (p.vr || 0) * dt * 60;
+    var v = vVista(lat, lon, altFt);
+    var x = tx(v.dif), y = p.chao ? hy - 7 : Math.min(ty(v.elev), hy - 7);
+    var naVista = x > 6 && x < W - 6 && y > 20 && y < H - 40;
+    var dentro = naVista && !(p.chao && p.gs < 3) && (p.cl || (!p.chao && p.agl < 16000));
+    // direção na tela: compara com onde ele estará daqui a 20 s
+    var adiante = vVista(lat + p.gs * 1.852 * (20 / 3600) * Math.cos(rad) / 111.32,
+                         lon + p.gs * 1.852 * (20 / 3600) * Math.sin(rad) / 101.9, altFt);
+    var praDireita = adiante.dif > v.dif;
+    var esc_ = Math.max(0.45, Math.min(1.3, 2.6 / Math.max(v.km, 0.5)));
     if (!p.el) {
       if (!dentro) continue;
       p.el = document.createElement("div");
@@ -303,12 +328,15 @@ function vMover() {
       p.el.style.webkitTransform = p.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
       void p.el.offsetWidth;
     }
-    var esc_ = p.chao ? 0.6 : (p.cl ? 1 : 0.7);
-    p.el.className = "aviao" + (dentro ? " vis" : "") + (p.cl ? " cgh" : "") + (x > W - 150 ? " direita" : "");
+    p.el.className = "aviao" + (dentro ? " vis" : "") + (p.cl ? " cgh" : "") + (x > W - 170 ? " direita" : "");
+    p.el.style.zIndex = Math.round(1000 - v.km * 10);
     p.el.style.webkitTransform = p.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-    var sil = p.el.lastChild, inc = p.chao ? 0 : Math.max(-14, Math.min(14, -(p.vr || 0) / 140));
-    sil.style.webkitTransform = sil.style.transform = "scale(" + (de ? -esc_ : esc_) + "," + esc_ + ") rotate(" + (de ? -inc : inc) + "deg)";
-    p.el.firstChild.innerHTML = p.cl ? vRotulo(p) : vRotuloOutro(p);
+    var sil = p.el.lastChild;
+    sil.style.webkitTransform = sil.style.transform = "scale(" + (praDireita ? -esc_ : esc_) + "," + esc_ + ")";
+    p.el.firstChild.innerHTML = dentro ? (p.cl ? vRotulo(p) : vRotuloOutro(p)) : "";
+    var rot = p.el.firstChild;
+    if (x > W - 170) { rot.style.left = "auto"; rot.style.right = (-Math.min(23, W - 10 - x)) + "px"; }
+    else { rot.style.right = "auto"; rot.style.left = (-Math.min(23, x - 10)) + "px"; }
   }
 }
 function vCiclo() { vBuscar(); }
