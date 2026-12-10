@@ -6,79 +6,68 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Congonhas">
-<meta name="theme-color" content="#e6e6e8">
+<meta name="theme-color" content="#e9eaee">
 <title>Aviões de Congonhas</title>
 <style>
   * { box-sizing: border-box; -webkit-box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { min-height: 100%; }
-  body { background: #e6e6e8; background: -webkit-linear-gradient(top, #e6e6e8, #cfd0d3) fixed; background: linear-gradient(#e6e6e8, #cfd0d3) fixed;
-         color: #121520; font-family: -apple-system, "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
-         -webkit-tap-highlight-color: rgba(0,0,0,0); padding: 14px; padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
-  .flex { display: -webkit-flex; display: flex; }
-  .centro { -webkit-align-items: center; align-items: center; }
-  .cresce { -webkit-flex: 1; flex: 1; min-width: 0; }
-  .ponto { display: inline-block; border-radius: 5px; -webkit-animation: pisca 2s ease-in-out infinite; animation: pisca 2s ease-in-out infinite; }
-  .voo { max-width: 520px; margin: 0 auto; border-radius: 30px; padding: 18px 18px 8px; background: #f6f6f8; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
-  .v-topo { font-size: 20px; font-weight: 600; letter-spacing: -.3px; }
-  .v-vivo { font-size: 12px; font-weight: 600; color: #7c7f88; letter-spacing: .4px; text-transform: uppercase; }
-  .v-vivo .ponto { width: 8px; height: 8px; margin-right: 6px; background: #2fb36b; }
-  .v-vivo.off .ponto { background: #b5b8c0; -webkit-animation: none; animation: none; }
-  .v-ceu { position: relative; height: 52vw; max-height: 280px; min-height: 180px; margin: 14px 0 8px; border-radius: 22px; overflow: hidden;
-           background: #e8ecf3; background: linear-gradient(#e2e8f2, #eef0f4); }
-  .v-pista { position: absolute; left: 50%; top: 50%; width: 4px; height: 22px; margin: -11px 0 0 -2px; border-radius: 2px; background: #121520;
-             -webkit-transform: rotate(154deg); transform: rotate(154deg); }
-  .v-onda { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 11px; border: 1px solid rgba(18,21,32,.35);
-            -webkit-animation: onda 3s ease-out infinite; animation: onda 3s ease-out infinite; }
-  .v-cgh { position: absolute; left: 50%; top: 50%; margin: 12px 0 0 8px; font-size: 10px; font-weight: 700; letter-spacing: .6px; color: #7c7f88; }
-  .v-aviao { position: absolute; left: 0; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; opacity: 0;
-             -webkit-transition: -webkit-transform 1s linear, opacity .8s ease; transition: transform 1s linear, opacity .8s ease; }
-  .v-aviao.vis { opacity: 1; }
-  .v-aviao svg { display: block; }
-  .v-aviao path { fill: #b3b7c1; }
-  .v-aviao.cgh path { fill: #121520; }
-  .v-row { padding: 12px 4px 12px 2px; border-top: 1px solid rgba(18,21,32,.08); }
-  .v-rota { font-size: 15px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .v-sub { font-size: 14px; color: #7c7f88; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .v-sub b { color: #121520; font-weight: 600; }
-  .v-av { width: 26px; height: 26px; margin-left: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
-  .v-av path { fill: #121520; }
-  .v-row.novo { -webkit-animation: entra .7s ease-out 1; animation: entra .7s ease-out 1; }
-  .v-msg { font-size: 15px; color: #7c7f88; padding: 14px 4px; border-top: 1px solid rgba(18,21,32,.08); line-height: 1.4; }
-  .rodape { max-width: 520px; margin: 12px auto 0; font-size: 12px; color: #7c7f88; text-align: center; line-height: 1.4; }
-  @-webkit-keyframes pisca { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-  @keyframes pisca { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-  @-webkit-keyframes onda { 0% { -webkit-transform: scale(.6); opacity: 1; } 100% { -webkit-transform: scale(3.2); opacity: 0; } }
-  @keyframes onda { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(3.2); opacity: 0; } }
-  @-webkit-keyframes entra { 0% { opacity: 0; -webkit-transform: translateX(14px); } 100% { opacity: 1; -webkit-transform: translateX(0); } }
-  @keyframes entra { 0% { opacity: 0; transform: translateX(14px); } 100% { opacity: 1; transform: translateX(0); } }
+  html, body { height: 100%; overflow: hidden; }
+  body { background: #e9eaee; color: #121520; -webkit-tap-highlight-color: rgba(0,0,0,0);
+         font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-transition: background 2s; transition: background 2s; }
+  #ceu { position: fixed; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden;
+         background: -webkit-linear-gradient(top, #eef0f3, #dfe1e6); background: linear-gradient(#eef0f3, #dfe1e6); }
+  .noite #ceu { background: -webkit-linear-gradient(top, #1b2030, #2a3042); background: linear-gradient(#1b2030, #2a3042); }
+  .horiz { position: absolute; left: 0; right: 0; bottom: 64px; height: 1px; background: rgba(18,21,32,.12); }
+  .noite .horiz { background: rgba(255,255,255,.12); }
+  .cgh-mark { position: absolute; left: 50%; bottom: 46px; -webkit-transform: translateX(-50%); transform: translateX(-50%);
+              font-size: 9px; font-weight: 700; letter-spacing: 1.6px; color: rgba(18,21,32,.35); }
+  .noite .cgh-mark { color: rgba(255,255,255,.35); }
+  .aviao { position: absolute; left: 0; top: 0; opacity: 0;
+           -webkit-transition: -webkit-transform 1s linear, opacity 1.2s ease; transition: transform 1s linear, opacity 1.2s ease; }
+  .aviao.vis { opacity: 1; }
+  .sil { width: 46px; height: 20px; margin: -10px 0 0 -23px; -webkit-transition: -webkit-transform 1.5s ease; transition: transform 1.5s ease; }
+  .sil svg { display: block; }
+  .sil path { fill: #b9bcc5; }
+  .cgh .sil path { fill: #121520; }
+  .noite .sil path { fill: #59607a; }
+  .noite .cgh .sil path { fill: #f3f4f7; }
+  .rot { position: absolute; left: -23px; bottom: 20px; white-space: nowrap; }
+  .direita .rot { left: auto; right: -23px; text-align: right; }
+  .r1 { font-size: 11px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+  .r2 { font-size: 9.5px; letter-spacing: .4px; color: #8a8e99; margin-top: 2px; }
+  .noite .r1 { color: #f3f4f7; }
+  .noite .r2 { color: #9aa0b4; }
+  .status { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); text-align: center;
+            font-size: 11px; letter-spacing: .6px; color: #8a8e99; }
+  .ponto { display: inline-block; width: 6px; height: 6px; border-radius: 3px; background: #2fb36b; margin-right: 6px; vertical-align: 1px;
+           -webkit-animation: pisca 2s ease-in-out infinite; animation: pisca 2s ease-in-out infinite; }
+  .status.off .ponto { background: #b5b8c0; -webkit-animation: none; animation: none; }
+  @-webkit-keyframes pisca { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+  @keyframes pisca { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
 </style>
 </head>
 <body>
-<div class="voo" id="voo">
-  <div class="v-topo flex centro"><div class="cresce">✈︎ Congonhas</div><div class="v-vivo off" id="vVivo"><span class="ponto"></span><span id="vVivoTxt">buscando</span></div></div>
-  <div class="v-ceu" id="vCeu"><div class="v-onda"></div><div class="v-pista"></div><div class="v-cgh">CGH</div></div>
-  <div id="vRows"><div class="v-msg">Procurando os aviões…</div></div>
-</div>
-<div class="rodape">Dados abertos de radar (ADS-B), atualizados a cada 12 s. Rotas estimadas.</div>
+<div id="ceu"><div class="horiz"></div><div class="cgh-mark">CONGONHAS</div></div>
+<div class="status off" id="vVivo"><span class="ponto"></span><span id="vVivoTxt">procurando aviões…</span></div>
 <script>
 function $(id) { return document.getElementById(id); }
 function esc(t) { return String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function ler(k, padrao) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; } catch (e) { return padrao; } }
-/* ======== AVIÕES DE CONGONHAS (dados ADS-B abertos, ao vivo, direto do iPad) ======== */
 var VOO = {
   lat: -23.6261, lon: -46.6564, elev: 2631, raio: 25,  // raio em milhas náuticas
+  worker: "",   // endereço do Cloudflare Worker (ex.: https://radar-congonhas.xxx.workers.dev)
   fontes: [
+    function () { return VOO.worker ? VOO.worker + "/" : "https://api.airplanes.live/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio; },
     function () { return "https://api.adsb.lol/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio; },
     function () { return "https://api.airplanes.live/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio; },
     function () { return "https://opendata.adsb.fi/api/v2/lat/" + VOO.lat + "/lon/" + VOO.lon + "/dist/" + VOO.raio; },
-    function () { return "https://api.cors.lol/?url=" + encodeURIComponent(VOO.fontes[0]()); },
-    function () { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(VOO.fontes[0]()); },
-    function () { return "https://api.cors.lol/?url=" + encodeURIComponent(VOO.fontes[1]()); },
-    function () { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(VOO.fontes[1]()); }
+    function () { return "https://api.cors.lol/?url=" + encodeURIComponent("https://api.adsb.lol/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio); },
+    function () { return "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://api.adsb.lol/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio); },
+    function () { return "https://api.cors.lol/?url=" + encodeURIComponent("https://api.airplanes.live/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio); },
+    function () { return "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://api.airplanes.live/v2/point/" + VOO.lat + "/" + VOO.lon + "/" + VOO.raio); }
   ],
   urlRotas: "https://api.adsb.lol/api/0/routeset",
-  fonte: ler("fonteVoo", 0), falhas: 0, ok: false, jaRecebeu: false, avioes: {}, ultimaRota: 0, linhasAntes: "",
+  fonte: 0, falhas: 0, ok: false, jaRecebeu: false, avioes: {}, ultimaRota: 0, linhasAntes: "",
   rotas: ler("rotasVoo", {}), cidades: ler("cidadesVoo", {}), decolagem: ler("ultimaDecolagem", null)
 };
 var CIDADES = {
@@ -220,7 +209,7 @@ function vPedirRotas() {
     guardar("rotasVoo", VOO.rotas); guardar("cidadesVoo", VOO.cidades);
     vDesenhar();
   }
-  vXHR("POST", VOO.urlRotas, { planes: pedir }, receberRotas, function () {
+  vXHR("POST", VOO.worker ? VOO.worker + "/rotas" : VOO.urlRotas, { planes: pedir }, receberRotas, function () {
     vXHR("POST", "https://api.cors.lol/?url=" + encodeURIComponent(VOO.urlRotas), { planes: pedir }, receberRotas, function () {});
   });
 }
@@ -250,87 +239,61 @@ function vRota(cl) {
   return "Saindo de Congonhas";
 }
 function vMin(ms) { var m = Math.round(ms / 60000); return m <= 0 ? "agorinha" : "há " + m + " min"; }
-function vLinha(rota, sub, angulo) {
-  return '<div class="v-row flex centro"><div class="cresce"><div class="v-rota">' + esc(rota) + '</div><div class="v-sub">' + sub +
-    '</div></div><div class="v-av" style="-webkit-transform: rotate(' + angulo + 'deg)">' + AVIAO_SVG.replace(/16/g, "26") + "</div></div>";
-}
 
+/* ===== janela: x = leste/oeste em relação a Congonhas, y = altitude ===== */
+var SILHUETA = '<svg width="46" height="20" viewBox="0 0 46 20"><path d="M1.5 10.4c0-1.3 1.6-2 3.8-2.1L31 8.1 37.4 1.6h3.4l-2.6 6.6 4.6.2c1.9.1 2.7 1 2.7 1.9 0 1-1 1.7-2.8 1.8L5.3 12.6C3 12.5 1.5 11.7 1.5 10.4z"/><path d="M14.5 11.6h9.5l-7.2 6.2h-3.4l2.6-5z"/></svg>';
 function vDesenhar() {
-  var agora = Date.now(), h, p, cl, chegam = [], taxi = [], linhas = [], chaves = [];
-  var vivo = $("vVivo");
-  vivo.className = "v-vivo" + (VOO.ok ? "" : " off");
-  $("vVivoTxt").innerHTML = VOO.ok ? "ao vivo" : (vDormindo() ? "dormindo" : (VOO.jaRecebeu || VOO.falhou) ? "sem sinal" : "buscando");
-  for (h in VOO.avioes) {
-    if (!VOO.avioes.hasOwnProperty(h)) continue;
-    p = VOO.avioes[h]; cl = vClassificar(p); p.cl = cl;
-    if (!cl) continue;
-    if (cl.tipo === "chega") { p.eta = p.km / Math.max(p.gs * 1.852, 150) * 60; chegam.push(p); }
-    else if (cl.tipo === "taxi") taxi.push(p);
-  }
-  chegam.sort(function (a, b) { return a.eta - b.eta; });
-  taxi.sort(function (a, b) { return b.gs - a.gs; });
-
-  var dec = VOO.decolagem;
-  if (dec && agora - dec.quando < 20 * 60000) {
-    var pd = VOO.avioes[dec.hex], cd = (pd && pd.cl && pd.cl.tipo === "sai") ? pd.cl : vClassificar({ cs: dec.cs, chao: false, decolou: true, km: 0, agl: 0, vr: 1 }) || { tipo: "sai" };
-    var recente = agora - dec.quando < 90000;
-    linhas.push(vLinha(vRota(cd), "<b>" + esc(vVoo(dec.cs)) + "</b> · " + (recente ? "decolando agora 🚀" : "decolou " + vMin(agora - dec.quando)), -40));
-    chaves.push("d" + dec.hex);
-  }
-  for (var k = 0; k < taxi.length && k < 2; k++) {
-    var tx = taxi[k];
-    linhas.push(vLinha(vRota(tx.cl), "<b>" + esc(vVoo(tx.cs)) + "</b> · " + (tx.gs >= 40 ? "acelerando na pista!" : k === 0 ? "próximo a decolar" : "taxiando"), 0));
-    chaves.push("t" + tx.hex);
-  }
-  for (var i = 0; i < chegam.length && linhas.length < 7; i++) {
-    var e = Math.round(chegam[i].eta);
-    linhas.push(vLinha(vRota(chegam[i].cl), "<b>" + esc(vVoo(chegam[i].cs)) + "</b> · " + (e <= 1 ? "pousando" : "pousa em ~" + e + " min"), 35));
-    chaves.push("c" + chegam[i].hex);
-  }
-
-  var box = $("vRows"), html;
-  if (linhas.length) html = linhas.join("");
-  else if (vDormindo()) html = '<div class="v-msg">Os aviões também estão dormindo. 😴</div>';
-  else if (!VOO.ok) html = '<div class="v-msg">' + (VOO.falhou ? "Não consegui falar com o radar. Tento de novo já já." : "Procurando os aviões…") + "</div>";
-  else if (vHoraFechado()) html = '<div class="v-msg">Congonhas fecha das 23h às 6h. Pista vazia e silêncio. 🌙</div>';
-  else html = '<div class="v-msg">Nenhum voo chegando ou saindo agora. Céu tranquilo. ☁️</div>';
-  box.innerHTML = html;
-  // anima a linha que acabou de aparecer
-  var antes = VOO.linhasAntes.split(","), rows = box.getElementsByClassName("v-row");
-  for (i = 0; i < chaves.length; i++) if (VOO.linhasAntes && antes.indexOf(chaves[i]) < 0 && rows[i]) rows[i].className += " novo";
-  VOO.linhasAntes = chaves.join(",");
+  var vivo = $("vVivo"), h, p, n = 0;
+  vivo.className = "status" + (VOO.ok ? "" : " off");
+  for (h in VOO.avioes) if (VOO.avioes.hasOwnProperty(h)) { p = VOO.avioes[h]; p.cl = vClassificar(p); if (p.cl) n++; }
+  var txt = VOO.ok ? "ao vivo · " + (n ? n + (n === 1 ? " voo de Congonhas" : " voos de Congonhas") : "nenhum voo de Congonhas agora")
+          : VOO.falhou ? "sem sinal do radar" : "procurando aviões…";
+  if (VOO.ok && !n && vHoraFechado()) txt = "ao vivo · Congonhas fecha das 23h às 6h";
+  $("vVivoTxt").innerHTML = txt;
+  document.body.className = (new Date().getHours() >= 19 || new Date().getHours() < 6) ? "noite" : "";
+  vMover();
 }
-
-/* move os aviõezinhos no mini-céu a cada segundo, estimando a posição pela velocidade e rumo */
+function vRotulo(p) {
+  var cl = p.cl, sub = esc(vVoo(p.cs)), agora = Date.now();
+  if (cl.tipo === "chega") { p.eta = p.km / Math.max(p.gs * 1.852, 150) * 60; var e = Math.round(p.eta); sub += " · " + (e <= 1 ? "pousando" : "pousa em " + e + " min"); }
+  else if (cl.tipo === "taxi") sub += " · " + (p.gs >= 40 ? "decolando!" : "próximo a decolar");
+  else if (VOO.decolagem && VOO.decolagem.hex === p.hex) sub += " · decolou " + vMin(agora - VOO.decolagem.quando);
+  return '<div class="r1">' + esc(vRota(cl)) + '</div><div class="r2">' + sub + "</div>";
+}
 function vMover() {
-  var ceu = $("vCeu"), W = ceu.offsetWidth || 226, H = ceu.offsetHeight || 96, esc_ = (ceu.offsetWidth || 340) / 60, agora = Date.now(), h, p;
+  var ceu = $("ceu"), W = ceu.offsetWidth, H = ceu.offsetHeight, agora = Date.now(), h, p;
+  var kmPx = W / 56, chao = H - 70, topo = 90;
   for (h in VOO.avioes) {
     if (!VOO.avioes.hasOwnProperty(h)) continue;
     p = VOO.avioes[h];
     var dt = Math.min((agora - p.t0) / 3600000, 90 / 3600), km = p.chao ? 0 : p.gs * 1.852 * dt, rad = p.trk * Math.PI / 180;
-    var lat = p.lat + km * Math.cos(rad) / 111.32, lon = p.lon + km * Math.sin(rad) / 101.9;
-    var x = W / 2 + (lon - VOO.lon) * 101.9 * esc_, y = H / 2 - (lat - VOO.lat) * 111.32 * esc_;
-    var dentro = x > -10 && x < W + 10 && y > -10 && y < H + 10 && !(p.chao && p.gs < 3);
+    var lon = p.lon + km * Math.sin(rad) / 101.9, lat = p.lat + km * Math.cos(rad) / 111.32;
+    var x = W / 2 + (lon - VOO.lon) * 101.9 * kmPx;
+    var agl = p.chao ? 0 : Math.max(0, p.agl + (p.vr || 0) * dt * 60);
+    var y = chao - Math.sqrt(Math.min(agl, 14000) / 14000) * (chao - topo);
+    var de = Math.sin(rad) > 0.05;                       // indo pro leste: vira o bico pra direita
+    var dentro = x > -60 && x < W + 60 && (p.cl || (!p.chao && agl < 14000 && p.km < 30)) && !(p.chao && p.gs < 3);
     if (!p.el) {
       if (!dentro) continue;
-      p.el = document.createElement("div"); p.el.className = "v-aviao"; p.el.innerHTML = AVIAO_SVG; ceu.appendChild(p.el);
-      p.rot = p.trk;
-      p.el.style.webkitTransform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + p.rot + "deg)";
+      p.el = document.createElement("div");
+      p.el.className = "aviao";
+      p.el.innerHTML = '<div class="rot"></div><div class="sil">' + SILHUETA + "</div>";
+      ceu.appendChild(p.el);
+      p.el.style.webkitTransform = p.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
       void p.el.offsetWidth;
     }
-    p.rot += ((p.trk - p.rot) % 360 + 540) % 360 - 180;
-    p.el.className = "v-aviao" + (dentro ? " vis" : "") + (p.cl ? " cgh" : "");
-    p.el.style.webkitTransform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + p.rot.toFixed(1) + "deg)";
+    var esc_ = p.chao ? 0.6 : (p.cl ? 1 : 0.7);
+    p.el.className = "aviao" + (dentro ? " vis" : "") + (p.cl ? " cgh" : "") + (x > W - 150 ? " direita" : "");
+    p.el.style.webkitTransform = p.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    var sil = p.el.lastChild, inc = p.chao ? 0 : Math.max(-14, Math.min(14, -(p.vr || 0) / 140));
+    sil.style.webkitTransform = sil.style.transform = "scale(" + (de ? -esc_ : esc_) + "," + esc_ + ") rotate(" + (de ? -inc : inc) + "deg)";
+    p.el.firstChild.innerHTML = p.cl ? vRotulo(p) : "";
   }
 }
-function vCiclo() {
-  if (vDormindo()) { VOO.ok = false; vDesenhar(); return; }
-  vBuscar();
-}
+function vCiclo() { vBuscar(); }
 
-
-vCiclo(); setInterval(vCiclo, 12000); setInterval(vMover, 1000);
-setInterval(vDesenhar, 20000);
+vCiclo(); setInterval(vCiclo, 12000); setInterval(vMover, 1000); setInterval(vDesenhar, 20000);
+window.addEventListener("resize", vMover, false);
 </script>
 </body>
 </html>
