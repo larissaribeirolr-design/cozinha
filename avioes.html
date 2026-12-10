@@ -41,6 +41,13 @@
   .aviao:not(.cgh) .rot { opacity: .55; }
   .aviao:not(.cgh) .r1 { font-size: 9.5px; }
   .noite .r2 { color: #9aa0b4; }
+  .aviso { position: fixed; left: 22px; right: 22px; top: calc(26px + env(safe-area-inset-top)); z-index: 2000; pointer-events: none;
+           opacity: 0; -webkit-transition: opacity 1.5s ease; transition: opacity 1.5s ease; }
+  .aviso.vis { opacity: 1; }
+  .a1 { font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #2a2d36; }
+  .a2 { font-size: 9.5px; font-weight: 500; letter-spacing: 1.3px; text-transform: uppercase; color: #9a9ea8; margin-top: 5px; line-height: 1.6; }
+  .noite .a1 { color: #f3f4f7; }
+  .noite .a2 { color: #9aa0b4; }
   .status { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); text-align: center;
             font-size: 11px; letter-spacing: .6px; color: #8a8e99; }
   .ponto { display: inline-block; width: 6px; height: 6px; border-radius: 3px; background: #2fb36b; margin-right: 6px; vertical-align: 1px;
@@ -52,6 +59,7 @@
 </head>
 <body>
 <div id="ceu"><div class="horiz" id="horiz"></div><div class="cgh-mark" id="marca">CONGONHAS</div></div>
+<div class="aviso" id="aviso"><div class="a1" id="a1"></div><div class="a2" id="a2"></div></div>
 <div class="status off" id="vVivo"><span class="ponto"></span><span id="vVivoTxt">procurando aviões…</span></div>
 <script>
 function $(id) { return document.getElementById(id); }
@@ -361,9 +369,48 @@ function vMover() {
     postos.push({ x1: r.x1, x2: r.x2, base: r.y - 20 - sobe, topo: r.y - 20 - sobe - r.h });
   }
 }
+
+/* ===== aviso do dia: qual cabeceira está em uso (pelo tráfego ao vivo, ou pelo vento) ===== */
+var VENTO = { dir: null, kmh: null };
+var PISTA = ler("pistaVoo", { op: null, t: 0 });
+function vRumoNome(g) { return ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"][Math.round(((g % 360) + 360) % 360 / 45) % 8]; }
+function vEntre(a, de, ate) { a = ((a % 360) + 360) % 360; return de <= ate ? a >= de && a <= ate : a >= de || a <= ate; }
+function vVento() {
+  vXHR("GET", "https://api.open-meteo.com/v1/forecast?latitude=" + VOO.lat + "&longitude=" + VOO.lon + "&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh", null, function (j) {
+    if (j && j.current) { VENTO.dir = j.current.wind_direction_10m; VENTO.kmh = Math.round(j.current.wind_speed_10m); vAviso(); }
+  }, function () {});
+}
+function vPistaAoVivo() {
+  var v35 = 0, v17 = 0, h, p;
+  for (h in VOO.avioes) {
+    if (!VOO.avioes.hasOwnProperty(h)) continue;
+    p = VOO.avioes[h];
+    if (!p.cl || p.chao || p.km > 15 || p.agl > 5000) continue;
+    var sul = p.lat < VOO.lat;
+    if (p.cl.tipo === "chega") { if (sul && vEntre(p.trk, 290, 20)) v35++; else if (!sul && vEntre(p.trk, 110, 200)) v17++; }
+    if (p.cl.tipo === "sai") { if (vEntre(p.trk, 110, 200)) v17++; else if (vEntre(p.trk, 290, 20)) v35++; }
+  }
+  if (v35 > v17) { PISTA = { op: "35", t: Date.now() }; guardar("pistaVoo", PISTA); }
+  else if (v17 > v35) { PISTA = { op: "17", t: Date.now() }; guardar("pistaVoo", PISTA); }
+}
+function vAviso() {
+  vPistaAoVivo();
+  var op = Date.now() - PISTA.t < 3 * 3600000 ? PISTA.op : null;
+  if (!op && VENTO.dir != null && VENTO.kmh >= 4) op = vEntre(VENTO.dir, 290, 70) ? "35" : vEntre(VENTO.dir, 110, 250) ? "17" : null;
+  var vento = VENTO.kmh != null ? (VENTO.kmh < 4 ? "vento fraco" : "vento " + vRumoNome(VENTO.dir) + " · " + VENTO.kmh + " km/h") : "";
+  var t1 = "", t2 = "";
+  if (vHoraFechado()) { t1 = "Congonhas está fechado"; t2 = "os voos voltam às 6h"; }
+  else if (op === "35") { t1 = "Hoje é um bom dia pra ver aviões"; t2 = "os ventos estão favoráveis · os pousos chegam pelo lado da sua janela"; }
+  else if (op === "17") { t1 = "Dia de decolagens"; t2 = "os aviões saem pelo lado da sua janela · os pousos estão do outro lado"; }
+  else if (VENTO.kmh != null) { t1 = "Ventos indecisos"; t2 = "ainda não dá pra saber de que lado os aviões vão passar"; }
+  if (t2 && vento) t2 += " · " + vento;
+  $("a1").innerHTML = esc(t1); $("a2").innerHTML = esc(t2);
+  $("aviso").className = "aviso" + (t1 ? " vis" : "");
+}
 function vCiclo() { vBuscar(); }
 
-vCiclo(); setInterval(vCiclo, 12000); setInterval(vMover, 1000); setInterval(vDesenhar, 20000);
+vCiclo(); setInterval(vCiclo, 12000);
+vVento(); setInterval(vVento, 10 * 60000); setInterval(vAviso, 15000); setTimeout(vAviso, 4000); setInterval(vMover, 1000); setInterval(vDesenhar, 20000);
 window.addEventListener("resize", vMover, false);
 </script>
 </body>
