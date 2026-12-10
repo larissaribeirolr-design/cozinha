@@ -46,6 +46,12 @@
   .aviso.vis { opacity: 1; }
   .a1 { font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #2a2d36; }
   .a2 { font-size: 9.5px; font-weight: 500; letter-spacing: 1.3px; text-transform: uppercase; color: #9a9ea8; margin-top: 5px; line-height: 1.6; }
+  .aviso { padding-right: 64px; }
+  .tempo { position: absolute; right: 0; top: -4px; width: 52px; text-align: center; color: #2a2d36; }
+  .tempo .ic svg { display: block; margin: 0 auto; }
+  .tg { font-size: 10px; font-weight: 600; letter-spacing: 1px; margin-top: 2px; color: #9a9ea8; }
+  .a3 { margin-top: 6px; }
+  .noite .tempo { color: #f3f4f7; }
   .noite .a1 { color: #f3f4f7; }
   .noite .a2 { color: #9aa0b4; }
   .status { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); text-align: center;
@@ -59,7 +65,7 @@
 </head>
 <body>
 <div id="ceu"><div class="horiz" id="horiz"></div><div class="cgh-mark" id="marca">CONGONHAS</div></div>
-<div class="aviso" id="aviso"><div class="a1" id="a1"></div><div class="a2" id="a2"></div></div>
+<div class="aviso" id="aviso"><div class="tempo" id="tempo"><div class="ic" id="tIc"></div><div class="tg" id="tGraus"></div></div><div class="a1" id="a1"></div><div class="a2" id="a2"></div><div class="a2 a3" id="a3"></div></div>
 <div class="status off" id="vVivo"><span class="ponto"></span><span id="vVivoTxt">procurando aviões…</span></div>
 <script>
 function $(id) { return document.getElementById(id); }
@@ -376,8 +382,13 @@ var PISTA = ler("pistaVoo", { op: null, t: 0 });
 function vRumoNome(g) { return ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"][Math.round(((g % 360) + 360) % 360 / 45) % 8]; }
 function vEntre(a, de, ate) { a = ((a % 360) + 360) % 360; return de <= ate ? a >= de && a <= ate : a >= de || a <= ate; }
 function vVento() {
-  vXHR("GET", "https://api.open-meteo.com/v1/forecast?latitude=" + VOO.lat + "&longitude=" + VOO.lon + "&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh", null, function (j) {
-    if (j && j.current) { VENTO.dir = j.current.wind_direction_10m; VENTO.kmh = Math.round(j.current.wind_speed_10m); vAviso(); }
+  vXHR("GET", "https://api.open-meteo.com/v1/forecast?latitude=" + VOO.lat + "&longitude=" + VOO.lon + "&current=wind_speed_10m,wind_direction_10m,weather_code,cloud_cover,cloud_cover_low,visibility,temperature_2m,is_day&wind_speed_unit=kmh", null, function (j) {
+    if (j && j.current) {
+      var c = j.current;
+      VENTO.dir = c.wind_direction_10m; VENTO.kmh = Math.round(c.wind_speed_10m);
+      TEMPO = { cod: c.weather_code, nuvens: c.cloud_cover, baixas: c.cloud_cover_low, vis: c.visibility, graus: Math.round(c.temperature_2m), dia: c.is_day };
+      vAviso();
+    }
   }, function () {});
 }
 function vPistaAoVivo() {
@@ -393,6 +404,39 @@ function vPistaAoVivo() {
   if (v35 > v17) { PISTA = { op: "35", t: Date.now() }; guardar("pistaVoo", PISTA); }
   else if (v17 > v35) { PISTA = { op: "17", t: Date.now() }; guardar("pistaVoo", PISTA); }
 }
+
+/* ===== o tempo agora: desenhozinho + o que isso muda pra ver avião ===== */
+var TEMPO = null;
+var ICONES = {
+  sol: '<circle cx="14" cy="14" r="4.5"/><path d="M14 3.5v2.5M14 22v2.5M3.5 14H6M22 14h2.5M6.6 6.6l1.8 1.8M19.6 19.6l1.8 1.8M6.6 21.4l1.8-1.8M19.6 8.4l1.8-1.8"/>',
+  lua: '<path d="M19.5 17.5A8 8 0 0 1 11 6.2a8 8 0 1 0 8.5 11.3z"/>',
+  nuvem: '<path d="M8.5 21h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 8.6 11.2 5 5 0 0 0 8.5 21z"/>',
+  solNuvem: '<path d="M9 8.2A4 4 0 0 1 15.6 6M9.5 3.5v1.6M3.8 9H5.4M5.4 5.4l1.1 1.1"/><path d="M10 23h9.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 9.6 14.3 4.4 4.4 0 0 0 10 23z"/>',
+  luaNuvem: '<path d="M12.5 9.5a4.6 4.6 0 0 1-5-5.6 5 5 0 1 0 5 5.6z"/><path d="M10 23h9.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 9.6 14.3 4.4 4.4 0 0 0 10 23z"/>',
+  chuva: '<path d="M8.5 17h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 8.6 7.2 5 5 0 0 0 8.5 17z"/><path d="M10 20.5l-1 3M14.5 20.5l-1 3M19 20.5l-1 3"/>',
+  trovoada: '<path d="M8.5 16h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 8.6 6.2 5 5 0 0 0 8.5 16z"/><path d="M14.5 17.5l-2.5 4h3l-2 4"/>',
+  neblina: '<path d="M5 10h18M3.5 14h21M5 18h18M7.5 22h13"/>'
+};
+function vIcone(nome) {
+  return '<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICONES[nome] + "</svg>";
+}
+function vTempo() {
+  if (!TEMPO) return { ic: "", t: "" };
+  var c = TEMPO.cod, dia = TEMPO.dia !== 0, ic, nome, dica;
+  if (c >= 95) { ic = "trovoada"; nome = "trovoada"; }
+  else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) { ic = "chuva"; nome = c >= 61 ? "chuva" : "garoa"; }
+  else if (c === 45 || c === 48) { ic = "neblina"; nome = "neblina"; }
+  else if (c === 3 || TEMPO.nuvens >= 85) { ic = "nuvem"; nome = "nublado"; }
+  else if (c === 1 || c === 2 || TEMPO.nuvens >= 25) { ic = dia ? "solNuvem" : "luaNuvem"; nome = "parcialmente nublado"; }
+  else { ic = dia ? "sol" : "lua"; nome = dia ? "céu limpo" : "noite limpa"; }
+  if (c >= 95) dica = "melhor ver de dentro de casa";
+  else if (ic === "neblina" || (TEMPO.vis != null && TEMPO.vis < 3000)) dica = "dá pra ver pouco hoje, os aviões aparecem só bem perto da pista";
+  else if (TEMPO.baixas >= 70) dica = "nuvens baixas: os aviões somem logo depois de decolar";
+  else if (ic === "chuva") dica = "com chuva a vista fica mais curta";
+  else if (TEMPO.baixas >= 35) dica = "algumas nuvens baixas: às vezes eles somem por um instante";
+  else dica = "dá pra ver os aviões de longe";
+  return { ic: vIcone(ic), t: nome + " · " + dica };
+}
 function vAviso() {
   vPistaAoVivo();
   var op = Date.now() - PISTA.t < 3 * 3600000 ? PISTA.op : null;
@@ -404,8 +448,10 @@ function vAviso() {
   else if (op === "17") { t1 = "Dia de decolagens"; t2 = "os aviões saem pelo lado da sua janela · os pousos estão do outro lado"; }
   else if (VENTO.kmh != null) { t1 = "Ventos indecisos"; t2 = "ainda não dá pra saber de que lado os aviões vão passar"; }
   if (t2 && vento) t2 += " · " + vento;
-  $("a1").innerHTML = esc(t1); $("a2").innerHTML = esc(t2);
-  $("aviso").className = "aviso" + (t1 ? " vis" : "");
+  var tp = vTempo();
+  $("a1").innerHTML = esc(t1); $("a2").innerHTML = esc(t2); $("a3").innerHTML = esc(tp.t);
+  $("tIc").innerHTML = tp.ic; $("tGraus").innerHTML = TEMPO ? TEMPO.graus + "°" : "";
+  $("aviso").className = "aviso" + (t1 || tp.t ? " vis" : "");
 }
 function vCiclo() { vBuscar(); }
 
