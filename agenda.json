@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-10T07:45",
+  "atualizado": "2026-12-11T07:45",
   "eventos": [
     {
       "titulo": "Cadelinhas",
@@ -19,6 +19,16 @@
     {
       "titulo": "Médico",
       "inicio": "2026-12-15T10:00",
+      "diaInteiro": false
+    },
+    {
+      "titulo": "Larissa Ribeiro e Luiza Vilela",
+      "inicio": "2026-12-15T19:00",
+      "diaInteiro": false
+    },
+    {
+      "titulo": "Instalação do ar condicionado",
+      "inicio": "2026-12-16T08:00",
       "diaInteiro": false
     },
     {
