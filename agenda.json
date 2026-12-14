@@ -1,11 +1,6 @@
 {
-  "atualizado": "2026-12-13T07:45",
+  "atualizado": "2026-12-14T07:50",
   "eventos": [
-    {
-      "titulo": "Marcar depilação a laser",
-      "inicio": "2026-12-13",
-      "diaInteiro": true
-    },
     {
       "titulo": "Cadelinhas",
       "inicio": "2026-12-14",
@@ -60,6 +55,11 @@
       "titulo": "Trabalho — 09h às 12h",
       "inicio": "2026-12-24T09:00",
       "diaInteiro": false
+    },
+    {
+      "titulo": "Viagem BH → Rio (ônibus)",
+      "inicio": "2026-12-28",
+      "diaInteiro": true
     }
   ]
 }

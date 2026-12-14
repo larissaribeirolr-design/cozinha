@@ -1,5 +1,14 @@
 {
   "avisos": [
-    { "id": "boas-vindas", "texto": "Painel da cozinha instalado! Os avisos do Claude aparecem aqui.", "quando": "2026-11-25T01:00" }
+    {
+      "id": "boas-vindas",
+      "texto": "Painel da cozinha instalado! Os avisos do Claude aparecem aqui.",
+      "quando": "2026-11-25T01:00"
+    },
+    {
+      "id": "skz-replay-pt2",
+      "texto": "Stray Kids: 'SKZ-REPLAY 2026 Pt.2' sai nesta quinta (17/12)!",
+      "quando": "2026-12-17T00:00"
+    }
   ]
 }

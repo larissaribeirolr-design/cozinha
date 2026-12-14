@@ -1,21 +1,21 @@
 {
-  "data": "2026-12-13",
-  "frase": "Domingo manhoso, Lari! Amanhã tem Cadelinhas: hoje é sofá, preguiça e Stray Kids 💛",
+  "data": "2026-12-14",
+  "frase": "Segunda cheia, Lari! Escritório, Cadelinhas e BTS no topo da Billboard do ano 💜",
   "noticias": [
     {
       "grupo": "ateez",
-      "texto": "'GOLDEN HOUR : Part.6' lidera o Hanteo de novembro e é #12 na Billboard 200."
+      "texto": "Turnê 2027 ganhou show extra em Lyon (5/4) e esgotou as 3 datas em Incheon."
     },
     {
       "grupo": "skz",
-      "texto": "Seungmin lançou o single solo 'FOR.EVER'; Gocheok Dome em 1º e 2/1."
+      "texto": "Primeiro show solo no estádio Kai Tak, em Hong Kong, e passagem por Taipei."
     },
     {
       "grupo": "bts",
-      "texto": "Turnê 'Arirang' fez 3 noites em Bangkok; agora segue para Kuala Lumpur."
+      "texto": "'Arirang' é a turnê nº 1 do ano na Billboard, com arrecadação recorde."
     }
   ],
-  "noticiasData": "2026-12-07",
+  "noticiasData": "2026-12-14",
   "eventos": [
     {
       "data": "2026-12-17",
@@ -23,9 +23,19 @@
       "texto": "Turnê 'Arirang' em Singapura: 4 noites"
     },
     {
+      "data": "2026-12-17",
+      "grupo": "skz",
+      "texto": "Sai o álbum digital 'SKZ-REPLAY 2026 Pt.2'"
+    },
+    {
       "data": "2026-12-26",
       "grupo": "bts",
       "texto": "Turnê 'Arirang' em Jakarta (26, 27 e 29/12)"
+    },
+    {
+      "data": "2026-12-29",
+      "grupo": "bts",
+      "texto": "Show de Jakarta exibido em cinemas pelo mundo"
     },
     {
       "data": "2027-01-01",
@@ -35,7 +45,7 @@
     {
       "data": "2027-01-22",
       "grupo": "ateez",
-      "texto": "Turnê mundial 2027 começa em Incheon"
+      "texto": "Turnê mundial 2027 começa em Incheon (esgotado)"
     }
   ]
 }
