@@ -1,11 +1,6 @@
 {
-  "atualizado": "2026-12-18T07:46",
+  "atualizado": "2026-12-19T07:45",
   "eventos": [
-    {
-      "titulo": "Presencial no escritório (P8)",
-      "inicio": "2026-12-18",
-      "diaInteiro": true
-    },
     {
       "titulo": "Concerto Orquestra Locomotiva",
       "inicio": "2026-12-19T10:50",
@@ -24,6 +19,11 @@
     {
       "titulo": "Trabalho — 09h às 12h",
       "inicio": "2026-12-24T09:00",
+      "diaInteiro": false
+    },
+    {
+      "titulo": "Cinema com o Francisco",
+      "inicio": "2026-12-27T20:45",
       "diaInteiro": false
     },
     {
