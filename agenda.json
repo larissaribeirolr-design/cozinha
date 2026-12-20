@@ -1,11 +1,6 @@
 {
-  "atualizado": "2026-12-19T07:45",
+  "atualizado": "2026-12-20T07:44",
   "eventos": [
-    {
-      "titulo": "Concerto Orquestra Locomotiva",
-      "inicio": "2026-12-19T10:50",
-      "diaInteiro": false
-    },
     {
       "titulo": "Viagem Buser de São Paulo para Belo Horizonte",
       "inicio": "2026-12-23T22:00",
@@ -45,6 +40,11 @@
       "titulo": "Trabalho — 09h às 12h",
       "inicio": "2026-12-31T09:00",
       "diaInteiro": false
+    },
+    {
+      "titulo": "Viagem Rio → SP (ônibus)",
+      "inicio": "2027-01-03",
+      "diaInteiro": true
     }
   ]
 }
