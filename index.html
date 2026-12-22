@@ -111,23 +111,17 @@
   .pill .pl { display: inline-block; font-size: 14px; font-weight: 600; vertical-align: middle; }
   .pill.escura { background: #0f1424; color: #fff; }
 
-  /* ===== pomodoro ===== */
-  .timer { -webkit-flex: .68; flex: .68; background: #d8675c; color: #fff; -webkit-transition: background .6s ease; }
-  .timer.pausa { background: #6fa58a; }
-  .timer.longa { background: #6b8fc4; }
-  .pontos { margin-top: 5px; }
-  .pt { display: inline-block; width: 9px; height: 9px; border-radius: 5px; background: rgba(255,255,255,.35); margin-right: 5px; }
-  .pt.ok { background: #fff; }
-  .bola { width: 112px; height: 112px; border-radius: 56px; margin: 10px auto 0; text-align: center; line-height: 112px;
-          font-size: 28px; font-weight: 600; color: #121520; letter-spacing: -.5px;
-          background: #fbfaf7; background: -webkit-radial-gradient(40% 35%, circle, #ffffff 0%, #f4f1ea 60%, #dcd8d0 100%);
-          box-shadow: 0 0 30px rgba(255,255,255,.45); }
-  .timer.parado .bola { color: #8a8d96; }
-  .timer.fim .bola { -webkit-animation: pulsa .6s ease-in-out infinite; }
-  .ctrl { position: absolute; left: 12px; right: 12px; bottom: 14px; background: #fff; border-radius: 26px; padding: 4px; color: #121520; }
-  .cb { -webkit-flex: 1; flex: 1; text-align: center; font-size: 15px; font-weight: 600; padding: 10px 0; border-radius: 20px; }
-  .cb:active { background: #eee; }
-  .cb.play { background: #0f1424; color: #fff; -webkit-flex: 1.3; flex: 1.3; }
+  /* ===== compras a caminho ===== */
+  .compras { -webkit-flex: .68; flex: .68; padding: 16px 14px 14px 16px; background: #f1e7d6;
+             background: -webkit-linear-gradient(top, #f4ecdf, #ecdfc8); }
+  .cp-lista { position: absolute; top: 62px; left: 10px; right: 10px; bottom: 26px; overflow: hidden; }
+  .cp { padding: 6px 6px; border-radius: 18px; margin-bottom: 4px; background: rgba(255,255,255,.55); }
+  .cp.hoje { background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+  .cp .ic { width: 30px; height: 30px; line-height: 30px; font-size: 14px; margin-right: 8px; background: #fff; }
+  .cp .r1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cp-vazio { text-align: center; padding-top: 34px; color: #7c7f88; font-size: 14px; line-height: 1.35; }
+  .cp-vazio b { display: block; font-size: 34px; margin-bottom: 8px; }
+  .cp-rodape { position: absolute; left: 16px; right: 14px; bottom: 10px; font-size: 11px; color: #9a8f7e; }
 
   /* ===== clima ===== */
   .clima { -webkit-flex: .92; flex: .92; }
@@ -142,14 +136,9 @@
   .hx b { display: block; font-size: 15px; color: #121520; margin-top: 1px; }
   .hx.agora { background: #d9d9de; border-radius: 18px; padding: 4px 0; }
 
-  /* ===== noite, apagado, alarme, confete ===== */
+  /* ===== noite, apagado, confete ===== */
   #noite { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; opacity: .55; z-index: 8; pointer-events: none; }
   #apagado { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 9; }
-  #alarme { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0f1424; color: #fff;
-            text-align: center; z-index: 10; padding-top: 200px; }
-  #alarme .a0 { font-size: 84px; display: inline-block; -webkit-animation: balanca .5s ease-in-out infinite; }
-  #alarme .a1 { font-size: 52px; font-weight: 600; margin-top: 10px; }
-  #alarme .a2 { font-size: 20px; margin-top: 12px; opacity: .7; }
   .confete { position: fixed; top: -30px; font-size: 22px; z-index: 6; pointer-events: none; -webkit-animation: cai 9s linear infinite; }
   .neve { position: fixed; top: -30px; font-size: 15px; z-index: 5; pointer-events: none; opacity: .6; -webkit-animation: cai 16s linear infinite; }
 
@@ -216,15 +205,11 @@
     </div>
     </div>
 
-    <div class="card timer gap branco" id="timer">
-      <div class="flex centro"><div class="t1 cresce">Pomodoro</div><div class="t2" id="tFase">Foco</div></div>
-      <div class="pontos" id="tPontos"></div>
-      <div class="bola" id="tTempo">25:00</div>
-      <div class="ctrl flex">
-        <div class="cb" data-a="zero">↺</div>
-        <div class="cb play" id="tPlay" data-a="play">▶︎</div>
-        <div class="cb" data-a="pular">⏭</div>
-      </div>
+    <div class="card compras gap">
+      <div class="flex centro"><div class="t1 cresce">A caminho</div><div class="t2" id="cpConta"></div></div>
+      <div class="t2">Compras do e-mail</div>
+      <div class="cp-lista" id="cpLista"></div>
+      <div class="cp-rodape" id="cpAtual"></div>
     </div>
 
     <div class="card clima gap">
@@ -246,7 +231,6 @@
 <div id="neves"></div>
 <div id="noite"></div>
 <div id="apagado"></div>
-<div id="alarme"><div class="a0" id="alE">🍅</div><div class="a1" id="alT">Hora da pausa!</div><div class="a2" id="alS">Toque para começar</div></div>
 
 <script>
 /* ======== CONFIGURAÇÃO ======== */
@@ -335,9 +319,9 @@ function relogio() {
 
   $("noite").style.display = (h >= CONFIG.noiteDe || h < CONFIG.noiteAte) ? "block" : "none";
   var desligado = (h >= CONFIG.desligaDe && h < CONFIG.desligaAte);
-  $("apagado").style.display = (desligado && !timer.rodando && !timer.fim && Date.now() > acordadoAte) ? "block" : "none";
+  $("apagado").style.display = (desligado && Date.now() > acordadoAte) ? "block" : "none";
 
-  if (hojeISO(d) !== ultimoDia) { ultimoDia = hojeISO(d); desenharFrase(); desenharProximos(); desenharEstacao(); desenharTarefa(); }
+  if (hojeISO(d) !== ultimoDia) { ultimoDia = hojeISO(d); desenharCompras(); desenharFrase(); desenharProximos(); desenharEstacao(); desenharTarefa(); }
 }
 
 /* ======== PORTA-RETRATO ======== */
@@ -649,90 +633,37 @@ function desenharTarefa() {
   $("tfTxt").innerHTML = txt; $("tfMsg").innerHTML = msg; desenharConta();
 }
 
-/* ======== SOM ======== */
-var audioCtx = null, bipando = null;
-function liberarSom() {
-  if (audioCtx) return;
-  var AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return;
-  audioCtx = new AC();
-  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  g.gain.value = 0; o.connect(g); g.connect(audioCtx.destination);
-  if (o.start) o.start(0); else o.noteOn(0);
-  if (o.stop) o.stop(audioCtx.currentTime + 0.05); else o.noteOff(audioCtx.currentTime + 0.05);
+/* ======== COMPRAS A CAMINHO (compras.json, atualizada pelo Claude a partir do e-mail) ======== */
+var COMPRAS = null;
+function atualizarCompras() { pegarJSON("compras.json", function (j) { COMPRAS = j; desenharCompras(); }); }
+function quandoChega(iso, hoje) {
+  if (!iso) return "Sem previsão";
+  var dias = Math.round((dataDe(iso) - hoje) / 86400000), dt = dataDe(iso);
+  if (dias < 0) return "Atrasou · era " + dt.getDate() + " " + MES3[dt.getMonth()];
+  if (dias === 0) return "Chega hoje";
+  if (dias === 1) return "Chega amanhã";
+  if (dias < 7) return "Chega " + DIAS[dt.getDay()].split("-")[0];
+  return "Chega " + dt.getDate() + " " + MES3[dt.getMonth()];
 }
-function bip() {
-  if (!audioCtx) return;
-  var agora = audioCtx.currentTime, k, notas = [784, 988, 1175];
-  for (k = 0; k < 3; k++) {
-    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.frequency.value = notas[k]; g.gain.value = 0.45;
-    o.connect(g); g.connect(audioCtx.destination);
-    var ini = agora + k * 0.22;
-    if (o.start) o.start(ini); else o.noteOn(ini);
-    if (o.stop) o.stop(ini + 0.16); else o.noteOff(ini + 0.16);
+function desenharCompras() {
+  var box = $("cpLista"), hoje = dataDe(hojeISO()), lst = ((COMPRAS && COMPRAS.compras) || []).slice(), i;
+  lst.sort(function (a, b) { return (a.chega || "9999") > (b.chega || "9999") ? 1 : -1; });
+  box.innerHTML = "";
+  $("cpConta").innerHTML = lst.length ? lst.length + (lst.length === 1 ? " pacote" : " pacotes") : "";
+  if (!lst.length) box.innerHTML = '<div class="cp-vazio"><b>📦</b>Nada a caminho<br>por enquanto</div>';
+  for (i = 0; i < lst.length; i++) {
+    var c = lst[i], r = document.createElement("div"), ehHoje = c.chega && c.chega <= hojeISO();
+    r.className = "cp flex centro" + (ehHoje ? " hoje" : "");
+    r.innerHTML = '<div class="ic">' + (c.status === "enviado" ? "🚚" : "📦") + '</div><div class="cresce"><div class="r1">' + esc(c.item) +
+      '</div><div class="r2">' + esc(quandoChega(c.chega, hoje)) + (c.loja ? " · " + esc(c.loja) : "") + "</div></div>";
+    box.appendChild(r);
   }
-}
-
-/* ======== POMODORO ======== */
-var FASES = {
-  foco:  { min: 25, nome: "Foco" },
-  pausa: { min: 5,  nome: "Pausa curta" },
-  longa: { min: 15, nome: "Pausa longa" }
-};
-var timer = { fase: "foco", feitos: 0, resta: 25 * 60000, rodando: false, alvo: 0, fim: false };
-function proximaFase() {
-  if (timer.fase === "foco") { timer.feitos++; timer.fase = timer.feitos % 4 === 0 ? "longa" : "pausa"; }
-  else { if (timer.fase === "longa") timer.feitos = 0; timer.fase = "foco"; }
-  timer.resta = FASES[timer.fase].min * 60000; timer.rodando = false;
-}
-function acaoTimer(a) {
-  if (a === "play") {
-    if (timer.rodando) { timer.resta = Math.max(0, timer.alvo - Date.now()); timer.rodando = false; }
-    else { timer.alvo = Date.now() + timer.resta; timer.rodando = true; }
-  } else if (a === "pular") {
-    proximaFase();
-  } else if (a === "zero") {
-    timer.fase = "foco"; timer.feitos = 0; timer.resta = FASES.foco.min * 60000; timer.rodando = false; timer.fim = false;
-  }
-  desenharTimer();
-}
-function desenharTimer() {
-  var ms = timer.rodando ? Math.max(0, timer.alvo - Date.now()) : timer.resta;
-  var s = Math.ceil(ms / 1000), m = Math.floor(s / 60), i, html = "";
-  $("tTempo").innerHTML = dois(m) + ":" + dois(s % 60);
-  $("tFase").innerHTML = FASES[timer.fase].nome;
-  for (i = 0; i < 4; i++) html += '<span class="pt' + (i < timer.feitos ? " ok" : "") + '"></span>';
-  $("tPontos").innerHTML = html;
-  $("timer").className = "card timer gap branco " + timer.fase + (timer.rodando ? "" : " parado") + (timer.fim ? " fim" : "");
-  $("tPlay").innerHTML = timer.rodando ? "❚❚" : "▶︎";
-}
-function tickTimer() {
-  if (timer.rodando && Date.now() >= timer.alvo) {
-    var era = timer.fase;
-    proximaFase(); timer.fim = true;
-    if (era === "foco") {
-      $("alE").innerHTML = timer.fase === "longa" ? "🛋" : "☕️";
-      $("alT").innerHTML = timer.fase === "longa" ? "Mandou bem! Pausa longa" : "Hora da pausa!";
-    } else { $("alE").innerHTML = "🍅"; $("alT").innerHTML = "Bora focar de novo!"; }
-    $("alS").innerHTML = timer.fase === "foco" ? "Toque pra começar mais 25 minutinhos" : "Toque pra começar a " + FASES[timer.fase].nome.toLowerCase();
-    $("alarme").style.display = "block";
-    bip(); if (!bipando) bipando = setInterval(bip, 1400);
-  }
-  desenharTimer();
-}
-function pararAlarme() {
-  $("alarme").style.display = "none";
-  if (bipando) { clearInterval(bipando); bipando = null; }
-  timer.fim = false; timer.alvo = Date.now() + timer.resta; timer.rodando = true;
-  desenharTimer();
+  while (box.children.length > 1 && box.scrollHeight > box.clientHeight + 2) box.removeChild(box.lastChild);
+  var a = COMPRAS && COMPRAS.atualizado;
+  $("cpAtual").innerHTML = a ? "Atualizado " + a.substr(8, 2) + "/" + a.substr(5, 2) + " às " + a.substr(11, 5).replace(":", "h") : "";
 }
 
 /* ======== INÍCIO ======== */
-(function () {
-  var btns = $("timer").getElementsByClassName("cb"), i;
-  for (i = 0; i < btns.length; i++) (function (b) { toque(b, function () { liberarSom(); acaoTimer(b.getAttribute("data-a")); }); })(btns[i]);
-})();
 toque($("botaoLista"), function () { listaAberta = !listaAberta; desenharBotaoLista(); if (!listaAberta) $("novoItem").blur(); });
 toque($("btnAdd"), adicionarItem);
 $("novoItem").addEventListener("keyup", function (e) { if (e.keyCode === 13) { adicionarItem(); } }, false);
@@ -743,14 +674,10 @@ toque($("btnLimpar"), function () {
 });
 toque($("dado"), sortear);
 toque($("hero"), proximaFoto);
-toque($("tTempo"), function () { liberarSom(); acaoTimer("play"); });
-toque($("alarme"), pararAlarme);
 toque($("apagado"), function () { acordadoAte = Date.now() + 60000; relogio(); });
-document.addEventListener("touchstart", liberarSom, false);
 
-desenharLista(); desenharTimer();
+desenharLista();
 relogio(); setInterval(relogio, 1000);
-setInterval(tickTimer, 250);
 setInterval(function () { if (FOTOS.length > 1 && Date.now() - ultimaTroca > CONFIG.trocaFoto * 1000) proximaFoto(); }, 5000);
 setInterval(function () { if (listaAberta && document.activeElement !== $("novoItem")) { listaAberta = false; desenharBotaoLista(); } }, 180000);
 atualizarFotos(); setInterval(atualizarFotos, 60 * 60 * 1000);
@@ -759,10 +686,11 @@ atualizarDia(); setInterval(atualizarDia, 30 * 60 * 1000);
 atualizarTarefas(); setInterval(atualizarTarefas, 30 * 60 * 1000);
 atualizarAvisos(); setInterval(atualizarAvisos, 5 * 60 * 1000);
 atualizarAgenda(); setInterval(atualizarAgenda, 30 * 60 * 1000);
+atualizarCompras(); setInterval(atualizarCompras, 30 * 60 * 1000);
 
 setInterval(function () {
   var d = new Date();
-  if (d.getHours() === 4 && d.getMinutes() === 0 && !timer.rodando) location.reload();
+  if (d.getHours() === 4 && d.getMinutes() === 0) location.reload();
 }, 60000);
 </script>
 </body>
