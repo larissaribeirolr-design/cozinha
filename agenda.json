@@ -1,11 +1,6 @@
 {
-  "atualizado": "2026-12-23T07:45",
+  "atualizado": "2026-12-24T07:46",
   "eventos": [
-    {
-      "titulo": "Viagem Buser de São Paulo para Belo Horizonte",
-      "inicio": "2026-12-23T21:00",
-      "diaInteiro": false
-    },
     {
       "titulo": "Em Belo Horizonte",
       "inicio": "2026-12-24",
@@ -22,8 +17,8 @@
       "diaInteiro": false
     },
     {
-      "titulo": "Viagem Buser de Belo Horizonte para Rio de Janeiro",
-      "inicio": "2026-12-29T22:40",
+      "titulo": "Viagem Buser de Belo Horizonte para Rio de Janeiro às 23:10",
+      "inicio": "2026-12-29T23:10",
       "diaInteiro": false
     },
     {

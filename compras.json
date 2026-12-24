@@ -1,1 +1,11 @@
-{"atualizado": "2026-12-23T07:45", "compras": []}
+{
+  "atualizado": "2026-12-24T07:46",
+  "compras": [
+    {
+      "item": "Tênis Vans Ultrarange",
+      "loja": "Mercado Livre",
+      "chega": "2026-12-28",
+      "status": "pedido"
+    }
+  ]
+}
