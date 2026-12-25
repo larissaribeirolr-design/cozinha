@@ -1,15 +1,10 @@
 {
-  "atualizado": "2026-12-24T07:46",
+  "atualizado": "2026-12-25T07:47",
   "eventos": [
     {
       "titulo": "Em Belo Horizonte",
       "inicio": "2026-12-24",
       "diaInteiro": true
-    },
-    {
-      "titulo": "Trabalho — 09h às 12h",
-      "inicio": "2026-12-24T09:00",
-      "diaInteiro": false
     },
     {
       "titulo": "Cinema com o Francisco",
@@ -40,6 +35,11 @@
       "titulo": "Viagem Rio → SP (ônibus)",
       "inicio": "2027-01-03",
       "diaInteiro": true
+    },
+    {
+      "titulo": "Pagar fatura do cartão Itaú (valor total)",
+      "inicio": "2027-01-08T09:00",
+      "diaInteiro": false
     }
   ]
 }
