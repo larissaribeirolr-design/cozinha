@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T07:47",
+  "atualizado": "2026-12-26T07:44",
   "eventos": [
     {
       "titulo": "Em Belo Horizonte",
@@ -7,7 +7,7 @@
       "diaInteiro": true
     },
     {
-      "titulo": "Cinema com o Francisco",
+      "titulo": "Cinema com o Francisco — Vingadores: Doutor Destino",
       "inicio": "2026-12-27T20:45",
       "diaInteiro": false
     },
@@ -40,6 +40,11 @@
       "titulo": "Pagar fatura do cartão Itaú (valor total)",
       "inicio": "2027-01-08T09:00",
       "diaInteiro": false
+    },
+    {
+      "titulo": "Aniversário da Amanda 🎉",
+      "inicio": "2027-01-09",
+      "diaInteiro": true
     }
   ]
 }
