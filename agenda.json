@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T07:44",
+  "atualizado": "2026-12-27T07:45",
   "eventos": [
     {
       "titulo": "Em Belo Horizonte",
@@ -44,6 +44,11 @@
     {
       "titulo": "Aniversário da Amanda 🎉",
       "inicio": "2027-01-09",
+      "diaInteiro": true
+    },
+    {
+      "titulo": "Fran em SP",
+      "inicio": "2027-01-10",
       "diaInteiro": true
     }
   ]
