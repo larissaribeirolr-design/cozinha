@@ -1,21 +1,21 @@
 {
-  "data": "2026-12-27",
-  "frase": "Domingão em BH, Lari! BTS em Jakarta e à noite pipoca com Doutor Destino 🎥",
+  "data": "2026-12-28",
+  "frase": "Segundou, Lari! V de Papai Noel, pão de queijo em BH e mala quase pronta pro Rio 🌴",
   "noticias": [
     {
       "grupo": "ateez",
-      "texto": "'GOLDEN HOUR : Part.6' segue na Billboard 200 pela 4ª semana seguida."
+      "texto": "ATEEZ vai estrear no Tokyo Dome em maio de 2027, com a turnê 'ZERO TO ALL'."
     },
     {
       "grupo": "skz",
-      "texto": "Saiu 'SKZ-REPLAY 2026 Pt.2', com 'Irreplaceable', e liderou o iTunes mundial."
+      "texto": "Stray Kids abrem 2027 com dois shows no Gocheok Sky Dome, em Seul, dias 1 e 2."
     },
     {
       "grupo": "bts",
-      "texto": "'ARIRANG' faz 9 meses na Billboard 200 e turnê tem arrecadação recorde."
+      "texto": "V subiu ao palco vestido de Papai Noel no último show da ARIRANG em Singapura."
     }
   ],
-  "noticiasData": "2026-12-21",
+  "noticiasData": "2026-12-28",
   "eventos": [
     {
       "data": "2026-12-29",
@@ -25,12 +25,22 @@
     {
       "data": "2027-01-01",
       "grupo": "skz",
-      "texto": "Shows especiais no Gocheok Sky Dome, Seul"
+      "texto": "Shows especiais no Gocheok Sky Dome, Seul (1 e 2/1)"
+    },
+    {
+      "data": "2027-01-16",
+      "grupo": "skz",
+      "texto": "Turnê 'RUN IT' passa por Bangkok"
     },
     {
       "data": "2027-01-22",
       "grupo": "ateez",
       "texto": "Turnê mundial 2027 começa em Incheon (esgotado)"
+    },
+    {
+      "data": "2027-02-10",
+      "grupo": "ateez",
+      "texto": "Sai o single japonês 'AIM FOR MORE'"
     }
   ]
 }
