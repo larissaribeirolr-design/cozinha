@@ -1,15 +1,10 @@
 {
-  "atualizado": "2026-12-28T07:50",
+  "atualizado": "2026-12-29T07:46",
   "eventos": [
     {
       "titulo": "Em Belo Horizonte",
       "inicio": "2026-12-24",
       "diaInteiro": true
-    },
-    {
-      "titulo": "Projeto: ler a abertura e responder 3 perguntas (celular)",
-      "inicio": "2026-12-28T19:00",
-      "diaInteiro": false
     },
     {
       "titulo": "Projeto: mandar link do portfólio e uma foto (celular)",
@@ -62,6 +57,11 @@
       "diaInteiro": false
     },
     {
+      "titulo": "Entrega Jardim Prana (Natália Barros)",
+      "inicio": "2027-01-07",
+      "diaInteiro": true
+    },
+    {
       "titulo": "Projeto: criar as contas (computador)",
       "inicio": "2027-01-07T20:00",
       "diaInteiro": false
@@ -94,6 +94,11 @@
     {
       "titulo": "Limpeza: criar perfis e cadastro de afiliada",
       "inicio": "2027-01-11T20:00",
+      "diaInteiro": false
+    },
+    {
+      "titulo": "Projeto: ok final (computador)",
+      "inicio": "2027-01-12T20:00",
       "diaInteiro": false
     }
   ]
