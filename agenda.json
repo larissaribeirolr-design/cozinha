@@ -1,15 +1,10 @@
 {
-  "atualizado": "2026-12-31T07:45",
+  "atualizado": "2027-01-01T07:47",
   "eventos": [
     {
       "titulo": "No Rio de Janeiro",
       "inicio": "2026-12-30",
       "diaInteiro": true
-    },
-    {
-      "titulo": "Trabalho — 09h às 12h",
-      "inicio": "2026-12-31T09:00",
-      "diaInteiro": false
     },
     {
       "titulo": "Projeto: ler o primeiro pacote de conteúdo (celular)",
